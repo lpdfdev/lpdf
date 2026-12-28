@@ -20,7 +20,8 @@ const fakeApi = url => {
         };
     }
     if (url === 'https://packagist.org/packages/lpdfio/lpdf.json') return { package: { downloads: { total: 94 } } };
-    if (url.startsWith('https://azuresearch')) return { data: [{ id: 'Lpdfio.Lpdf', totalDownloads: 4177 }] };
+    if (url.includes('packageid:lpdf&')) return { data: [{ id: 'Lpdf', totalDownloads: 23 }] };
+    if (url.includes('packageid:lpdfio.lpdf&')) return { data: [{ id: 'Lpdfio.Lpdf', totalDownloads: 4177 }] };
     if (url.startsWith('https://marketplace.visualstudio.com/')) {
         const stats = [['install', 12], ['updateCount', 38], ['downloadCount', 334]].map(([statisticName, value]) => ({ statisticName, value }));
         return { results: [{ extensions: [{ statistics: stats }] }] };
@@ -32,7 +33,7 @@ const fakeApi = url => {
 test('collect gives one row per registry with its all-time total', async () => {
     const rows = await collect(async url => fakeApi(url), NOW);
     assert.deepEqual(rows.map(r => [r.registry, r.downloads]), [
-        ['npm', 500], ['PyPI', 107], ['Packagist', 94], ['NuGet', 4177],
+        ['npm', 500], ['PyPI', 107], ['Packagist', 94], ['NuGet', 4200],
         ['Maven Central', undefined], ['VS Marketplace', 12], ['Open VSX', 944],
     ]);
     assert.match(rows[1].note, /with mirrors 9,000; data starts 2026-09-01/);
@@ -50,15 +51,26 @@ test('a registry that fails shows its error and the others still report', async 
     assert.equal(rows[2].downloads, 94);
     const text = renderTable(rows);
     assert.match(text, /npm +@lpdfio\/lpdf +error +npm is down/);
-    assert.match(text, /Total +5,334 +1 of 7 registries failed/);
+    assert.match(text, /Total +5,357 +1 of 7 registries failed/);
 });
 
 test('the table shows a dash for a registry with no count, and a total that skips it', async () => {
     const text = renderTable(await collect(async url => fakeApi(url), NOW));
     assert.match(text, /Maven Central +io\.lpdf:lpdf +- +no public stats API/);
-    assert.match(text, /Total +5,834\s*$/);
+    assert.match(text, /Total +5,857\s*$/);
     assert.match(text, /Open VSX +lpdfio\.lpdf +944/);
-    assert.match(text, /NuGet +Lpdfio\.Lpdf +4,177/);
+    assert.match(text, /NuGet +Lpdf +4,200 +Lpdf 23, Lpdfio\.Lpdf 4,177/);
+});
+
+test('the NuGet row counts the earlier id alone while NuGet has no package by the new one', async () => {
+    const rows = await collect(async url => (url.includes('packageid:lpdf&') ? { data: [] } : fakeApi(url)), NOW);
+    assert.equal(rows[3].downloads, 4177);
+    assert.equal(rows[3].note, 'Lpdf 0, Lpdfio.Lpdf 4,177');
+});
+
+test('the NuGet row is an error when NuGet has neither id', async () => {
+    const rows = await collect(async url => (url.startsWith('https://azuresearch') ? { data: [] } : fakeApi(url)), NOW);
+    assert.equal(rows[3].error, 'Lpdf and Lpdfio.Lpdf not found on NuGet');
 });
 
 test('an old npm package counts from the oldest day npm answers for', async () => {
