@@ -47,7 +47,13 @@ async function fetchJson(url, init = {}) {
     return res.json();
 }
 
-// ── One function per registry: (getJson, now) → { downloads, note } ─────────────
+async function fetchText(url) {
+    const res = await fetch(url, { headers: { 'User-Agent': 'lpdf-package-stats' }, signal: AbortSignal.timeout(20_000) });
+    if (!res.ok) throw new Error(`${url} answered ${res.status}`);
+    return res.text();
+}
+
+// ── One function per registry: (getJson, now, getText) → { downloads, note } ────
 
 // npm's download endpoints answer for at most 18 months, so an older package counts its last 540 days.
 const NPM_MAX_DAYS = 540;
@@ -73,16 +79,18 @@ async function packagistStats(getJson) {
     return { downloads: data.package.downloads.total, note: '' };
 }
 
-// The all-time total of one NuGet id, or undefined when NuGet has no package by that id.
-async function nugetDownloads(getJson, id) {
-    const key = id.toLowerCase();
-    const data = await getJson(`https://azuresearch-usnc.nuget.org/query?q=packageid:${key}&prerelease=true&take=1`);
-    return data.data.find(d => d.id.toLowerCase() === key)?.totalDownloads;
+// The all-time total of one NuGet id, or undefined when NuGet has no package by that id. It comes from the V2 feed,
+// since the search API leaves an unlisted package out, and a former id is unlisted once it is deprecated. The feed
+// answers in Atom XML, with the package's total as `DownloadCount` in each version's entry.
+async function nugetDownloads(getText, id) {
+    const xml = await getText(`https://www.nuget.org/api/v2/FindPackagesById()?id='${encodeURIComponent(id)}'`);
+    const total = /<d:DownloadCount\b[^>]*>(\d+)</.exec(xml);
+    return total ? Number(total[1]) : undefined;
 }
 
-async function nugetStats(getJson) {
+async function nugetStats(getJson, now, getText) {
     const ids = [PACKAGES.nuget, ...NUGET_FORMER_IDS];
-    const counts = await Promise.all(ids.map(id => nugetDownloads(getJson, id)));
+    const counts = await Promise.all(ids.map(id => nugetDownloads(getText, id)));
     if (counts.every(count => count === undefined)) throw new Error(`${ids.join(' and ')} not found on NuGet`);
     const downloads = counts.reduce((sum, count) => sum + (count ?? 0), 0);
     return { downloads, note: ids.map((id, i) => `${id} ${grouped(counts[i] ?? 0)}`).join(', ') };
@@ -123,8 +131,8 @@ const REGISTRIES = [
 ];
 
 // Asks every registry at once. A failed one becomes { error } instead of stopping the rest.
-export async function collect(getJson = fetchJson, now = Date.now()) {
-    const results = await Promise.allSettled(REGISTRIES.map(([, , stats]) => stats(getJson, now)));
+export async function collect(getJson = fetchJson, now = Date.now(), getText = fetchText) {
+    const results = await Promise.allSettled(REGISTRIES.map(([, , stats]) => stats(getJson, now, getText)));
     return REGISTRIES.map(([registry, key], i) => {
         const base = { registry, package: PACKAGES[key] };
         const result = results[i];
