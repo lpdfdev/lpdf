@@ -37,7 +37,7 @@ const pdf: Uint8Array = await engine.render(doc)
 ### .NET
 
 ```bash
-dotnet add package Lpdfio.Lpdf
+dotnet add package Lpdf
 ```
 
 ```csharp

@@ -1,4 +1,4 @@
-// The check for the .NET SDK (`Lpdfio.Lpdf`): one console project that references the SDK, and a program in it that runs
+// The check for the .NET SDK (`Lpdf`): one console project that references the SDK, and a program in it that runs
 // every document.
 //
 // The code the generator writes is a program of top-level statements: the `using` lines, the engine, the document as

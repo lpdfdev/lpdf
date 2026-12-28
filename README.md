@@ -69,10 +69,10 @@ pip install lpdfio-lpdf
 
 ### C#
 
-[github.com/lpdfio/lpdf-dotnet](https://github.com/lpdfio/lpdf-dotnet)  -  NuGet package [`Lpdfio.Lpdf`](https://www.nuget.org/packages/Lpdfio.Lpdf)  -  .NET 8+
+[github.com/lpdfio/lpdf-dotnet](https://github.com/lpdfio/lpdf-dotnet)  -  NuGet package [`Lpdf`](https://www.nuget.org/packages/Lpdf)  -  .NET 8+
 
 ```bash
-dotnet add package Lpdfio.Lpdf
+dotnet add package Lpdf
 ```
 
 ### PHP

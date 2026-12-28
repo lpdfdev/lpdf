@@ -26,7 +26,7 @@ Six packages follow this scheme.  One is the engine, five ship it:
 |---|---|---|
 | Core (the engine) | `lpdfio/lpdf` | GitHub Releases (wasm, WASI binary) |
 | JS SDK | `lpdfio/lpdf-js` | npm `@lpdfio/lpdf` |
-| .NET SDK | `lpdfio/lpdf-dotnet` | NuGet `Lpdfio.Lpdf` |
+| .NET SDK | `lpdfio/lpdf-dotnet` | NuGet `Lpdf` |
 | PHP SDK | `lpdfio/lpdf-php` | Packagist `lpdfio/lpdf` |
 | Python SDK | `lpdfio/lpdf-python` | PyPI `lpdfio-lpdf` |
 | VS Code extension | `lpdfio/lpdf-vscode` | VS Code Marketplace `lpdfio.lpdf` |
@@ -124,7 +124,7 @@ Example — core 1.3 shipped; packages accumulate their own changes over time:
   @lpdfio/lpdf (npm)        1.3.2   ← 2 js-only fixes since core 1.3
   lpdfio/lpdf (Packagist)   1.3.5   ← 5 php-only fixes since core 1.3
   lpdfio-lpdf (PyPI)        1.3.1   ← 1 python-only fix since core 1.3
-  Lpdfio.Lpdf (NuGet)       1.3.0   ← no .NET-only fixes yet
+  Lpdf (NuGet)              1.3.0   ← no .NET-only fixes yet
   lpdfio.lpdf (VS Code)     1.3.3   ← 3 extension-only changes since core 1.3
 
 All five ship core 1.3.0.
