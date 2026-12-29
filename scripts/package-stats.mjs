@@ -7,7 +7,8 @@
 // collect() also gives PyPI's counts by day (`daily`, without mirrors) and the VS Marketplace's download count
 // (`downloadCount`), so a caller can keep its own history and show both.
 // What each registry can tell:
-//   npm, Packagist, NuGet, Open VSX   the all-time total
+//   npm, Packagist, Open VSX   the all-time total
+//   NuGet           the all-time total of the package's id and its earlier one; each id's count is in the note
 //   VS Marketplace  the all-time installs; its downloads and updates are in the note
 //   PyPI            the sum of the data pypistats still has, about the last 180 days, counted
 //                   without mirrors; the count with mirrors is in the note
@@ -23,11 +24,15 @@ const PACKAGES = {
     npm: '@lpdfio/lpdf',
     pypi: 'lpdfio-lpdf',
     packagist: 'lpdfio/lpdf',
-    nuget: 'Lpdfio.Lpdf',
+    nuget: 'Lpdf',
     maven: 'io.lpdf:lpdf',
     marketplace: 'lpdfio.lpdf',
     openvsx: 'lpdfio.lpdf',
 };
+
+// NuGet can't rename a package: the .NET SDK was published as Lpdfio.Lpdf until 0.40, and the downloads of those
+// versions stay with that id. The NuGet row counts both.
+const NUGET_FORMER_IDS = ['Lpdfio.Lpdf'];
 
 const grouped = count => count.toLocaleString('en-US');
 const dayOf = ms => new Date(ms).toISOString().slice(0, 10);
@@ -42,7 +47,13 @@ async function fetchJson(url, init = {}) {
     return res.json();
 }
 
-// ── One function per registry: (getJson, now) → { downloads, note } ─────────────
+async function fetchText(url) {
+    const res = await fetch(url, { headers: { 'User-Agent': 'lpdf-package-stats' }, signal: AbortSignal.timeout(20_000) });
+    if (!res.ok) throw new Error(`${url} answered ${res.status}`);
+    return res.text();
+}
+
+// ── One function per registry: (getJson, now, getText) → { downloads, note } ────
 
 // npm's download endpoints answer for at most 18 months, so an older package counts its last 540 days.
 const NPM_MAX_DAYS = 540;
@@ -68,12 +79,21 @@ async function packagistStats(getJson) {
     return { downloads: data.package.downloads.total, note: '' };
 }
 
-async function nugetStats(getJson) {
-    const id = PACKAGES.nuget.toLowerCase();
-    const data = await getJson(`https://azuresearch-usnc.nuget.org/query?q=packageid:${id}&prerelease=true&take=1`);
-    const found = data.data.find(d => d.id.toLowerCase() === id);
-    if (!found) throw new Error(`${PACKAGES.nuget} not found on NuGet`);
-    return { downloads: found.totalDownloads, note: '' };
+// The all-time total of one NuGet id, or undefined when NuGet has no package by that id. It comes from the V2 feed,
+// since the search API leaves an unlisted package out, and a former id is unlisted once it is deprecated. The feed
+// answers in Atom XML, with the package's total as `DownloadCount` in each version's entry.
+async function nugetDownloads(getText, id) {
+    const xml = await getText(`https://www.nuget.org/api/v2/FindPackagesById()?id='${encodeURIComponent(id)}'`);
+    const total = /<d:DownloadCount\b[^>]*>(\d+)</.exec(xml);
+    return total ? Number(total[1]) : undefined;
+}
+
+async function nugetStats(getJson, now, getText) {
+    const ids = [PACKAGES.nuget, ...NUGET_FORMER_IDS];
+    const counts = await Promise.all(ids.map(id => nugetDownloads(getText, id)));
+    if (counts.every(count => count === undefined)) throw new Error(`${ids.join(' and ')} not found on NuGet`);
+    const downloads = counts.reduce((sum, count) => sum + (count ?? 0), 0);
+    return { downloads, note: ids.map((id, i) => `${id} ${grouped(counts[i] ?? 0)}`).join(', ') };
 }
 
 async function mavenStats() {
@@ -111,8 +131,8 @@ const REGISTRIES = [
 ];
 
 // Asks every registry at once. A failed one becomes { error } instead of stopping the rest.
-export async function collect(getJson = fetchJson, now = Date.now()) {
-    const results = await Promise.allSettled(REGISTRIES.map(([, , stats]) => stats(getJson, now)));
+export async function collect(getJson = fetchJson, now = Date.now(), getText = fetchText) {
+    const results = await Promise.allSettled(REGISTRIES.map(([, , stats]) => stats(getJson, now, getText)));
     return REGISTRIES.map(([registry, key], i) => {
         const base = { registry, package: PACKAGES[key] };
         const result = results[i];

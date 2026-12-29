@@ -1,6 +1,6 @@
 ---
 name: lpdf
-description: Write PDF documents with Lpdf, an engine that renders XML documents to PDF from Node.js, .NET, PHP, Python and Java. Use when asked to create, recreate, change or render a PDF with Lpdf (an invoice, a report, a letter, a contract, a receipt, a label), to move a template from HTML, Razor, Twig, Jinja or another PDF library to Lpdf, or to add PDF output to an app that uses Lpdf, and whenever a file holds `<lpdf>` XML or a project depends on `@lpdfio/lpdf`, `Lpdfio.Lpdf`, `lpdfio/lpdf`, `lpdfio-lpdf` or `io.lpdf:lpdf`. Covers writing the XML, rendering it with the `lpdf` command to check it, data binding, tables, charts, Markdown, layers, headers and footers, PDF/A, PDF/UA, PDF/X, Factur-X and ZUGFeRD e-invoices, encryption, code from `lpdf codegen`, and stamping, merging and splitting PDFs.
+description: Write PDF documents with Lpdf, an engine that renders XML documents to PDF from Node.js, .NET, PHP, Python and Java. Use when asked to create, recreate, change or render a PDF with Lpdf (an invoice, a report, a letter, a contract, a receipt, a label), to move a template from HTML, Razor, Twig, Jinja or another PDF library to Lpdf, or to add PDF output to an app that uses Lpdf, and whenever a file holds `<lpdf>` XML or a project depends on `@lpdfio/lpdf`, NuGet's `Lpdf`, `lpdfio/lpdf`, `lpdfio-lpdf` or `io.lpdf:lpdf`. Covers writing the XML, rendering it with the `lpdf` command to check it, data binding, tables, charts, Markdown, layers, headers and footers, PDF/A, PDF/UA, PDF/X, Factur-X and ZUGFeRD e-invoices, encryption, code from `lpdf codegen`, and stamping, merging and splitting PDFs.
 license: Lpdf License, in LICENSE at https://github.com/lpdfio/lpdf
 ---
 
@@ -340,7 +340,7 @@ const pdf: Uint8Array = await engine.render(xml, { data: invoice })
 ```
 
 ```csharp
-// .NET: dotnet add package Lpdfio.Lpdf
+// .NET: dotnet add package Lpdf
 using Lpdf;
 using Lpdf.Engine;
 var engine = L.Engine();
