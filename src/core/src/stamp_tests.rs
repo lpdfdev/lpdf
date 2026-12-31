@@ -531,7 +531,7 @@ fn update(pdf: &[u8], out: &[u8]) -> String {
 }
 
 #[test]
-fn an_unlicensed_stamp_draws_the_line_once_in_the_page_corner_over_the_images_and_links_it_to_lpdf_io() {
+fn an_unlicensed_stamp_draws_the_line_once_in_the_page_corner_over_the_images_and_links_it_to_lpdf_dev() {
     let pdf = build(&[LETTER, LETTER], Resources::OnPage, false, None);
     let out = stamped_unlicensed(&pdf, &[("i", quarters(60, 30, &[]))], json!([
         { "image": "i", "page": "1", "x": 72, "y": 72, "width": 60, "height": 30 },
