@@ -1151,7 +1151,7 @@ impl JsEmitter {
         let mut constants: Vec<&str> = constants_written().iter().map(|c| c.name).collect();
         constants.sort_unstable();
         let constants: String = constants.iter().map(|name| format!(", {name}")).collect();
-        out.push_str(&format!("import {{ L{chart}{markdown}, NoAttr{constants} }} from '@lpdfio/lpdf'\n"));
+        out.push_str(&format!("import {{ L{chart}{markdown}, NoAttr{constants} }} from '@lpdfdev/lpdf'\n"));
         out.push('\n');
 
         out.push_str("const engine = L.engine()\n");
@@ -2178,7 +2178,7 @@ impl JavaEmitter {
         let has_maps = tokens_node.is_some_and(|tokens| tokens_expression(Target::Java, &tokens).is_some());
 
         let mut out = String::new();
-        out.push_str("import io.lpdf.*;\n");
+        out.push_str("import dev.lpdf.*;\n");
         if reads_src {
             out.push_str("import java.nio.file.Files;\nimport java.nio.file.Path;\n");
         }
@@ -2186,7 +2186,7 @@ impl JavaEmitter {
         if has_maps {
             out.push_str("import java.util.Map;\n");
         }
-        out.push_str("import static io.lpdf.L.NoAttr;\n");
+        out.push_str("import static dev.lpdf.L.NoAttr;\n");
         out.push('\n');
 
         out.push_str("public class Main {\n");
@@ -2918,7 +2918,7 @@ mod tests {
         </layout></section></document></lpdf>"#;
         let cases: [(&str, &[&str]); 5] = [
             ("js", &[
-                "import { L, NoAttr, Align, BarcodeType, CellVAlign, Orientation, PageSize, Paginate, Pdf417EcLevel, QrEcLevel, TextAlign } from '@lpdfio/lpdf'",
+                "import { L, NoAttr, Align, BarcodeType, CellVAlign, Orientation, PageSize, Paginate, Pdf417EcLevel, QrEcLevel, TextAlign } from '@lpdfdev/lpdf'",
                 "L.document({ size: PageSize.A4, orientation: Orientation.Landscape }",
                 "L.section({ size: '100pt 200pt' }",
                 "L.text({ align: TextAlign.Center, paginate: Paginate.KeepNext }",
@@ -2956,7 +2956,7 @@ mod tests {
                 "TdAttr(valign=CellVAlign.MIDDLE, align=Align.END)",
             ]),
             ("java", &[
-                "import io.lpdf.*;",
+                "import dev.lpdf.*;",
                 "new DocumentAttr().size(PageSize.A4).orientation(Orientation.LANDSCAPE)",
                 "new SectionAttr().size(\"100pt 200pt\")",
                 "new TextAttr().align(TextAlign.CENTER).paginate(Paginate.KEEP_NEXT)",
@@ -4089,7 +4089,7 @@ mod tests {
         let out = java(r#"<lpdf version="1"><document size="A4"><section><layout margin="48pt">
             <text font-size="12pt">Hello</text>
         </layout></section></document></lpdf>"#);
-        assert!(out.starts_with("import io.lpdf.*;\nimport java.util.List;\nimport static io.lpdf.L.NoAttr;\n\npublic class Main {\n"), "{out}");
+        assert!(out.starts_with("import dev.lpdf.*;\nimport java.util.List;\nimport static dev.lpdf.L.NoAttr;\n\npublic class Main {\n"), "{out}");
         assert!(out.contains("    public static void main(String[] args) {\n        var engine = L.engine();\n"), "{out}");
         assert!(out.contains("        var doc = L.document(new DocumentAttr().size(PageSize.A4), List.of(\n            L.section(NoAttr, List.of("), "{out}");
         assert!(out.contains("L.layout(new LayoutAttr().margin(\"48pt\"), List.of("), "{out}");
@@ -4391,7 +4391,7 @@ mod tests {
     fn test_a_markdown_is_l_markdown_and_its_parts_are_lmarkdown_in_every_language() {
         let text = r#"'# Title\n\nSome `code` and a <b> sign.'"#;
         let js = codegen(MARKDOWN, &CodegenOptions { target: "js".into(), indent: 4 }).unwrap();
-        assert!(js.contains("import { L, LMarkdown, NoAttr } from '@lpdfio/lpdf'"), "{js}");
+        assert!(js.contains("import { L, LMarkdown, NoAttr } from '@lpdfdev/lpdf'"), "{js}");
         assert!(js.contains("L.markdown({ margin: '54pt' }, ["), "{js}");
         assert!(js.contains("LMarkdown.styles({ src: 'styles.xml' }, ["), "{js}");
         assert!(js.contains("LMarkdown.h1({ color: 'muted' }),") && js.contains("LMarkdown.code({ font: 'Courier' }),"), "{js}");

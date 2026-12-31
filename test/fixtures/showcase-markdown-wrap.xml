@@ -30,7 +30,7 @@
           | `api-stack.ts` | `Products__lpdf__Tiers__professional__PaddlePriceId` | live `pri_…` |
           | `logo` | `<a><img class="logo-light" /><img class="logo-dark" /></a>` | a link around two images |
 
-          A [link whose text is long enough that it has to go on to a second line of the page](https://lpdf.io) and **a bold run that is also long enough to need more than one line on this page** and `code with spaces that is long enough to need a second line as well` and Products__lpdf__Tiers__professional__PaddlePriceId__AndSomeMoreCharactersThatMakeItWiderThanALine.
+          A [link whose text is long enough that it has to go on to a second line of the page](https://lpdf.dev) and **a bold run that is also long enough to need more than one line on this page** and `code with spaces that is long enough to need a second line as well` and Products__lpdf__Tiers__professional__PaddlePriceId__AndSomeMoreCharactersThatMakeItWiderThanALine.
 
           ## Prices
 

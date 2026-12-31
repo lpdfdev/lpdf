@@ -134,7 +134,7 @@ fn a_color_span_in_a_centered_text_follows_the_words_before_it_and_the_line_is_c
 
 /// A span of each kind that is drawn with something more than its words, with the words after it.
 const MARKED: [(&str, &str); 5] = [
-    ("link", r#"See <span href="https://lpdf.io">the terms</span> now"#),
+    ("link", r#"See <span href="https://lpdf.dev">the terms</span> now"#),
     ("underline", r#"See <span underline="true">the terms</span> now"#),
     ("strike", r#"See <span strike="true">the terms</span> now"#),
     ("tint", r#"See <code-span>the terms</code-span> now"#),
@@ -190,7 +190,7 @@ fn the_line_tint_and_link_area_of_a_span_in_an_aligned_text_are_under_its_own_wo
 
 #[test]
 fn each_line_of_an_aligned_text_that_wraps_is_aligned_on_its_own_spans_included() {
-    let markup = r##"The <span color="#ff0000">first clause</span> applies to every order placed after the start of the term, and <span href="https://lpdf.io">the terms</span> say what <span underline="true">a notice</span> must hold."##;
+    let markup = r##"The <span color="#ff0000">first clause</span> applies to every order placed after the start of the term, and <span href="https://lpdf.dev">the terms</span> say what <span underline="true">a notice</span> must hold."##;
     for align in ["right", "center"] {
         let tree = page(&format!(r#"<column width="200pt"><text align="{align}">{markup}</text></column>"#));
         let column = &tree["pages"][0]["nodes"][0];
@@ -236,7 +236,7 @@ fn a_line_of_an_aligned_text_with_spans_that_has_none_of_them_is_left_to_the_wri
 
 #[test]
 fn a_markdown_table_keeps_bold_words_and_links_in_order_in_its_right_aligned_and_centered_columns() {
-    let table = "| Left | Right | Center |\n|:--|--:|:-:|\n| x | Pay **now** or see [terms](https://lpdf.io) | Pay **now** or see [terms](https://lpdf.io) |\n";
+    let table = "| Left | Right | Center |\n|:--|--:|:-:|\n| x | Pay **now** or see [terms](https://lpdf.dev) | Pay **now** or see [terms](https://lpdf.dev) |\n";
     let tree = section(&format!(r#"<markdown margin="50pt"><markdown-content><![CDATA[{table}]]></markdown-content></markdown>"#));
     let cells: Vec<&Value> = nodes(&tree["pages"][0]).into_iter()
         .filter(|v| v["type"] == "box" && v["nodes"].as_array().is_some_and(|kids| kids.iter().any(|k| k["content"] == "Pay")))

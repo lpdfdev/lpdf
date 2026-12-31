@@ -1,6 +1,6 @@
-<img src="https://raw.githubusercontent.com/lpdfio/lpdf/main/lpdf-mark.svg" height="48" alt="Lpdf" />
+<img src="https://raw.githubusercontent.com/lpdfdev/lpdf/main/lpdf-mark.svg" height="48" alt="Lpdf" />
 
-# [Lpdf](https://lpdf.io?utm_campaign=core&utm_medium=referral&utm_source=readme): PDF as code
+# [Lpdf](https://lpdf.dev?utm_campaign=core&utm_medium=referral&utm_source=readme): PDF as code
 
 Render PDF documents from XML or from code in JavaScript, Python, Java, C# and PHP.
 
@@ -40,28 +40,28 @@ Every SDK renders it with `render`, and each SDK's README builds the same docume
 
 ### JavaScript
 
-[github.com/lpdfio/lpdf-js](https://github.com/lpdfio/lpdf-js)  -  npm package [`@lpdfio/lpdf`](https://www.npmjs.com/package/@lpdfio/lpdf)  -
-Node.js 20+, or a browser through `@lpdfio/lpdf/browser`
+[github.com/lpdfdev/lpdf-js](https://github.com/lpdfdev/lpdf-js)  -  npm package [`@lpdfdev/lpdf`](https://www.npmjs.com/package/@lpdfdev/lpdf)  -
+Node.js 20+, or a browser through `@lpdfdev/lpdf/browser`
 
 ```bash
-npm install @lpdfio/lpdf
+npm install @lpdfdev/lpdf
 ```
 
 ### Python
 
-[github.com/lpdfio/lpdf-python](https://github.com/lpdfio/lpdf-python)  -  PyPI package [`lpdfio-lpdf`](https://pypi.org/project/lpdfio-lpdf/)  -  Python 3.11+
+[github.com/lpdfdev/lpdf-python](https://github.com/lpdfdev/lpdf-python)  -  PyPI package [`lpdf`](https://pypi.org/project/lpdf/)  -  Python 3.11+
 
 ```bash
-pip install lpdfio-lpdf
+pip install lpdf
 ```
 
 ### Java
 
-[github.com/lpdfio/lpdf-java](https://github.com/lpdfio/lpdf-java)  -  Maven artifact [`io.lpdf:lpdf`](https://central.sonatype.com/artifact/io.lpdf/lpdf)  -  Java 17+
+[github.com/lpdfdev/lpdf-java](https://github.com/lpdfdev/lpdf-java)  -  Maven artifact [`dev.lpdf:lpdf`](https://central.sonatype.com/artifact/dev.lpdf/lpdf)  -  Java 17+
 
 ```xml
 <dependency>
-  <groupId>io.lpdf</groupId>
+  <groupId>dev.lpdf</groupId>
   <artifactId>lpdf</artifactId>
   <version>VERSION</version>
 </dependency>
@@ -69,7 +69,7 @@ pip install lpdfio-lpdf
 
 ### C#
 
-[github.com/lpdfio/lpdf-dotnet](https://github.com/lpdfio/lpdf-dotnet)  -  NuGet package [`Lpdf`](https://www.nuget.org/packages/Lpdf)  -  .NET 8+
+[github.com/lpdfdev/lpdf-dotnet](https://github.com/lpdfdev/lpdf-dotnet)  -  NuGet package [`Lpdf`](https://www.nuget.org/packages/Lpdf)  -  .NET 8+
 
 ```bash
 dotnet add package Lpdf
@@ -77,17 +77,17 @@ dotnet add package Lpdf
 
 ### PHP
 
-[github.com/lpdfio/lpdf-php](https://github.com/lpdfio/lpdf-php)  -  Composer package [`lpdfio/lpdf`](https://packagist.org/packages/lpdfio/lpdf)  -
+[github.com/lpdfdev/lpdf-php](https://github.com/lpdfdev/lpdf-php)  -  Composer package [`lpdfdev/lpdf`](https://packagist.org/packages/lpdfdev/lpdf)  -
 PHP 8.2+ with `ext-dom`, and `ext-ffi` on Linux with glibc 2.17+ (x86_64,
 arm64) or the `wasmtime` program on the `PATH`
 
 ```bash
-composer require lpdfio/lpdf
+composer require lpdfdev/lpdf
 ```
 
 ## VS Code extension
 
-[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=lpdfio.lpdf)  -  [Open VSX](https://open-vsx.org/extension/lpdfio/lpdf)
+[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=lpdfdev.lpdf)  -  [Open VSX](https://open-vsx.org/extension/lpdfdev/lpdf)
 
 A PDF viewer, a PDF preview and export for Markdown files, a visual diff for PDFs, and an editor for Lpdf's XML with a live preview.
 
@@ -97,10 +97,10 @@ A skill that teaches AI coding agents, such as Claude Code, Codex, Cursor
 and GitHub Copilot, to write Lpdf documents, render them and check the PDF.
 
 ```bash
-gh skill install lpdfio/lpdf-skills lpdf
+gh skill install lpdfdev/lpdf-skills lpdf
 ```
 
-[lpdf.io/docs/agent-skill](https://lpdf.io/docs/agent-skill/?utm_campaign=core&utm_medium=referral&utm_source=readme)
+[lpdf.dev/docs/agent-skill](https://lpdf.dev/docs/agent-skill/?utm_campaign=core&utm_medium=referral&utm_source=readme)
 
 ## Features
 
@@ -113,11 +113,11 @@ browser, the command line and the agent skill, and the render limits.
 
 ## Docs
 
-[lpdf.io/docs](https://lpdf.io/docs/?utm_campaign=core&utm_medium=referral&utm_source=readme)
+[lpdf.dev/docs](https://lpdf.dev/docs/?utm_campaign=core&utm_medium=referral&utm_source=readme)
 
 ## Issues
 
-Report bugs and request features at [github.com/lpdfio/lpdf/issues](https://github.com/lpdfio/lpdf/issues), the one tracker for the engine, the SDKs and the VS Code extension. Questions go to [Discussions](https://github.com/lpdfio/lpdf/discussions). Pull requests are not accepted.
+Report bugs and request features at [github.com/lpdfdev/lpdf/issues](https://github.com/lpdfdev/lpdf/issues), the one tracker for the engine, the SDKs and the VS Code extension. Questions go to [Discussions](https://github.com/lpdfdev/lpdf/discussions). Pull requests are not accepted.
 
 ---
 

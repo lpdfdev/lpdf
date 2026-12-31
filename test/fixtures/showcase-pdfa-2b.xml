@@ -72,8 +72,8 @@
             <img name="chart" width="160pt" />
             <img name="badge" width="70pt" radius="35pt" />
           </row>
-          <link href="https://lpdf.io">
-            <text font="sans" font-size="11pt" color="primary">lpdf.io — a link with the print flag</text>
+          <link href="https://lpdf.dev">
+            <text font="sans" font-size="11pt" color="primary">lpdf.dev — a link with the print flag</text>
           </link>
           <link href="#details">
             <text font="sans" font-size="11pt" color="primary">Go to the details</text>
@@ -101,7 +101,7 @@
             <tr><td padding="4pt 6pt"><text>Q2</text></td><td padding="4pt 6pt"><text>1,388</text></td></tr>
           </table>
           <row gap="l" align="center">
-            <barcode type="qr" data="https://lpdf.io" width="90pt" />
+            <barcode type="qr" data="https://lpdf.dev" width="90pt" />
             <barcode type="code128" data="LP-2026-0042" width="180pt" height="40pt" />
           </row>
           <text font="sans" font-size="9pt" color="muted">Кириллица и латиница — Montserrat, embedded.</text>

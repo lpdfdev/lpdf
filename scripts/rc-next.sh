@@ -32,7 +32,7 @@ done
 
 REMOTE=origin
 BRANCH=main
-REPO_URL=https://github.com/lpdfio/lpdf
+REPO_URL=https://github.com/lpdfdev/lpdf
 REPOS="lpdf-js lpdf-dotnet lpdf-php lpdf-python lpdf-java lpdf-vscode pages"
 # Dispatched the same core-rc event, but private, so the raw.githubusercontent
 # preflight below cannot see it. Listed for the links and the summary only.
@@ -64,7 +64,7 @@ MISSING=""
 for r in $REPOS; do
   file=$(workflow_of "$r")
   code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 \
-    "https://raw.githubusercontent.com/lpdfio/$r/$BRANCH/.github/workflows/$file" || echo "000")
+    "https://raw.githubusercontent.com/lpdfdev/$r/$BRANCH/.github/workflows/$file" || echo "000")
   case "$code" in
     200) ;;
     404) MISSING="$MISSING $r ($file)," ;;
@@ -193,7 +193,7 @@ echo "  Check progress:  make rc-check   (core and the seven public repos; lpdf-
 echo "  Follow the run:  $REPO_URL/actions/workflows/release.yml"
 echo "  RC runs:"
 for r in $ALL_REPOS; do
-  echo "    https://github.com/lpdfio/$r/actions/workflows/$(workflow_of "$r")"
+  echo "    https://github.com/lpdfdev/$r/actions/workflows/$(workflow_of "$r")"
 done
 echo ""
 echo "When all eight are green, draft the $TARGET release on this RC, or move a waiting"

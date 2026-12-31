@@ -3428,11 +3428,11 @@ fn draw_page_background(content: &mut Content, page: &RenderPage, bg: &str, grad
 // credit and never competes with the customer's document. It uses no built-in font,
 // only the embedded face of the name.
 
-/// Product name set after the mark, in the lpdf.io wordmark face.
+/// Product name set after the mark, in the lpdf.dev wordmark face.
 pub(crate) const ATTRIBUTION_NAME: &str = "Lpdf";
 
 /// Target of the single link annotation covering the whole line.
-pub(crate) const ATTRIBUTION_URL: &str = "https://lpdf.io";
+pub(crate) const ATTRIBUTION_URL: &str = "https://lpdf.dev";
 
 /// How far the line sits in from the page's top and right edges, in pt. Desktop printers cannot reach the outer
 /// 12–18 pt of a sheet; any closer and printed copies lose it.
@@ -3443,7 +3443,7 @@ pub(crate) const ATTRIBUTION_MARK_SIZE: f32 = 9.0;
 /// The room between the mark and the name, in pt.
 pub(crate) const ATTRIBUTION_GAP: f32 = 3.0;
 /// Radley ships no bold. Stroking the outline as well as filling it thickens the glyphs, the way browsers synthesise
-/// the 600 weight the lpdf.io wordmark asks for.
+/// the 600 weight the lpdf.dev wordmark asks for.
 pub(crate) const ATTRIBUTION_BOLD_STROKE: f32 = ATTRIBUTION_NAME_SIZE * 0.04;
 
 /// Font-map key for the wordmark face. Specific enough that no document's own font
@@ -3473,7 +3473,7 @@ pub(crate) const LPDF_MARK: [[(f32, f32); 4]; 2] = [
 ];
 
 /// Draw the lpdf mark and "Lpdf" right-aligned in the page's top-right corner, `ATTRIBUTION_PAD` in from the edges,
-/// and cover the whole line with one link to lpdf.io.
+/// and cover the whole line with one link to lpdf.dev.
 fn draw_attribution(
     content: &mut Content,
     annots:  &mut Vec<AnnotData>,
@@ -5810,9 +5810,9 @@ mod tests {
         let text = String::from_utf8_lossy(&pdf);
         assert_eq!(page.matches(" Tf").count(), 1, "the name is the only text of an empty page: {page}");
         assert!(!page.contains("Made with"), "{page}");
-        assert_eq!(text.matches("/URI (https://lpdf.io)").count(), 1);
+        assert_eq!(text.matches("/URI (https://lpdf.dev)").count(), 1);
 
-        let (_, link) = object_with(&text, "/URI (https://lpdf.io)");
+        let (_, link) = object_with(&text, "/URI (https://lpdf.dev)");
         let (_, page_dict) = object_with(&text, "/Type /Page\n");
         let [x1, y1, x2, y2] = array_after(&link, "/Rect [")[..] else { panic!("a rectangle: {link}") };
         let [.., width, height] = array_after(&page_dict, "/MediaBox [")[..] else { panic!("a media box: {page_dict}") };

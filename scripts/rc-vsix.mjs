@@ -14,7 +14,7 @@ import { execFileSync } from 'node:child_process';
 import { rmSync } from 'node:fs';
 import { join } from 'node:path';
 
-const REPO = 'lpdfio/lpdf-vscode';
+const REPO = 'lpdfdev/lpdf-vscode';
 // rc.yml names each run "RC <tag>: …", which is how a run is matched to its RC.
 const RUN_TITLE_RE = /^RC (v\d+\.\d+\.0-rc\.\d+):/;
 const DOWNLOADS = join(import.meta.dirname, '..', 'repos', 'lpdf-vscode', '.rc');

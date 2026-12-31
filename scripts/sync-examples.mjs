@@ -3,7 +3,7 @@
 //
 //   the skill       skills/lpdf/examples/<id>.xml        what the agent skill reads as models: the XML and the data only
 //   the extension   repos/lpdf-vscode/templates/<id>/    what Lpdf: New Document offers
-//   the demo        <pages>/ui/demo/examples/     the examples of the demo on lpdf.io, with index.json
+//   the demo        <pages>/ui/demo/examples/     the examples of the demo on lpdf.dev, with index.json
 //   the docs        <pages>/www/docs/content/examples/<id>.md, and <pages>/docs-site/public/examples/<id>/
 //                   a page for each example, and the files it links to
 //
@@ -229,7 +229,7 @@ function docsPage(example) {
         '',
     ];
     // The PDF is rendered by the docs build (scripts/render-examples.mjs of docs-site) from the files written below, and
-    // shown in the same viewer as the demo and the extension, which is a page of lpdf.io that loads the PDF it is given.
+    // shown in the same viewer as the demo and the extension, which is a page of lpdf.dev that loads the PDF it is given.
     parts.push(
         '<iframe class="lpdf-example-viewer"',
         `        src="/assets/js/lpdf-demo/viewer/index.html?pdf=/docs/examples/${example.id}/document.pdf"`,

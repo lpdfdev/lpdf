@@ -258,7 +258,7 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           for repo in lpdf-js lpdf-dotnet lpdf-python lpdf-php lpdf-java lpdf-vscode lpdf-api pages; do
-            gh api "repos/lpdfio/$repo/dispatches" \
+            gh api "repos/lpdfdev/$repo/dispatches" \
               --method POST \
               -f event_type=core-rc \
               -f "client_payload[version]=$TAG"
@@ -272,9 +272,9 @@ jobs:
             echo "Check all eight runs, and install the extension's .vsix by hand. Then release ${TAG%-rc.*} from this commit."
             echo
             for repo in lpdf-js lpdf-dotnet lpdf-python lpdf-php lpdf-java lpdf-vscode lpdf-api; do
-              echo "- [$repo](https://github.com/lpdfio/$repo/actions/workflows/rc.yml)"
+              echo "- [$repo](https://github.com/lpdfdev/$repo/actions/workflows/rc.yml)"
             done
-            echo "- [pages](https://github.com/lpdfio/pages/actions/workflows/engine-refresh.yml): opens or updates the PR with the docs' engine copy, which you merge when the docs should move"
+            echo "- [pages](https://github.com/lpdfdev/pages/actions/workflows/engine-refresh.yml): opens or updates the PR with the docs' engine copy, which you merge when the docs should move"
           } >> "$GITHUB_STEP_SUMMARY"
 
   # ── 3b. Publish GitHub Release + dispatch to adapters ───────────────────────
@@ -374,7 +374,7 @@ jobs:
           VERSION: ${{ github.ref_name }}
         run: |
           for repo in lpdf-js lpdf-dotnet lpdf-python lpdf-php lpdf-java lpdf-vscode lpdf-api pages lpdf-skills; do
-            gh api "repos/lpdfio/$repo/dispatches" \
+            gh api "repos/lpdfdev/$repo/dispatches" \
               --method POST \
               -f event_type=core-release \
               -f "client_payload[version]=$VERSION"

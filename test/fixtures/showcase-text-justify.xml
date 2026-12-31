@@ -38,7 +38,7 @@
 
           <column gap="xs">
             <text font-size="s" color="muted">Spans</text>
-            <text font-size="m" align="justify">The keepers wrote <span font="Helvetica-Bold">every evening</span> in the record, in <span color="primary">a hand that changed</span> every few years, and the <span href="https://lpdf.io" font="Helvetica-Bold" color="primary">oldest entries</span> were kept in a cupboard with <span font="Helvetica-Oblique">spare wicks, glass chimneys</span> and one brass bell. A <span underline="true">span</span> or a <span strike="true">strike</span> moves with its neighbours, and so does <span font="Helvetica-Bold">a bold</span> <span font="Helvetica-Oblique">one</span> that follows another.</text>
+            <text font-size="m" align="justify">The keepers wrote <span font="Helvetica-Bold">every evening</span> in the record, in <span color="primary">a hand that changed</span> every few years, and the <span href="https://lpdf.dev" font="Helvetica-Bold" color="primary">oldest entries</span> were kept in a cupboard with <span font="Helvetica-Oblique">spare wicks, glass chimneys</span> and one brass bell. A <span underline="true">span</span> or a <span strike="true">strike</span> moves with its neighbours, and so does <span font="Helvetica-Bold">a bold</span> <span font="Helvetica-Oblique">one</span> that follows another.</text>
           </column>
 
           <column gap="xs">

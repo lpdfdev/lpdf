@@ -48,7 +48,7 @@
           <text font-size="12pt">This report is tagged for assistive technology: a screen reader announces its headings,
             reads its tables cell by cell with their headers, and skips the page furniture. The figures come from the
             quarterly returns<fn>The returns of the four regions, as filed at the end of each quarter.</fn>, and the
-            method is on <span href="https://lpdf.io" color="primary" underline="true">the project's site</span>.</text>
+            method is on <span href="https://lpdf.dev" color="primary" underline="true">the project's site</span>.</text>
 
           <text role="h2" font="heading" font-size="17pt" color="ink">Highlights</text>
           <list type="number" gap="xs">
@@ -97,7 +97,7 @@
           </chart>
 
           <row gap="l" align="center">
-            <barcode type="qr" data="https://lpdf.io/pay/0042" width="72pt" alt="QR code to pay this invoice" />
+            <barcode type="qr" data="https://lpdf.dev/pay/0042" width="72pt" alt="QR code to pay this invoice" />
             <link href="#details">
               <text font="sans" font-size="11pt" color="primary">Go to the details</text>
             </link>
@@ -153,7 +153,7 @@
 ## Notes from Markdown
 
 A paragraph with **strong** words, written in Markdown and tagged as the rest is, and a link that wraps onto the
-next line: [the method of the report, with the steps of each count, the returns of every region as they were filed, and the checks made against the invoices of each quarter](https://lpdf.io).
+next line: [the method of the report, with the steps of each count, the returns of every region as they were filed, and the checks made against the invoices of each quarter](https://lpdf.dev).
 
 - A first point
 - A second point

@@ -4,7 +4,7 @@
 
 Radley Regular, cut down to the four glyphs of "Lpdf". Unlicensed renders draw an
 attribution line in the page's top-right corner, the lpdf mark and "Lpdf", and the
-name is set in this face so it matches the lpdf.io wordmark.
+name is set in this face so it matches the lpdf.dev wordmark.
 
 **Why a cut-down copy.** The full face is 93 KB and would ship inside every WASM and WASI
 build, licensed users included. The four glyphs come to about 2 KB. Radley has no bold,
@@ -15,7 +15,7 @@ second face.
 the name; see `OFL-Radley.txt`. The copyright and licence records stay in the file's
 `name` table.
 
-**Regenerating** with fontTools, from the full face the lpdf.io site serves:
+**Regenerating** with fontTools, from the full face the lpdf.dev site serves:
 
 ```
 python -m fontTools.subset Radley-Regular.ttf --text="Lpdf" \

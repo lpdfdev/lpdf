@@ -47,7 +47,7 @@
               <text font-size="s" color="muted">Font</text>
               <column background="box"><text align="right">Paid in <span font="Helvetica-Bold">full</span> on delivery</text></column>
               <text font-size="s" color="muted">Link</text>
-              <column background="box"><text align="right">See <span href="https://lpdf.io" color="primary">the terms</span> now</text></column>
+              <column background="box"><text align="right">See <span href="https://lpdf.dev" color="primary">the terms</span> now</text></column>
               <text font-size="s" color="muted">Underline</text>
               <column background="box"><text align="right">See <span underline="true">the terms</span> now</text></column>
               <text font-size="s" color="muted">Strike</text>
@@ -57,7 +57,7 @@
               <text font-size="s" color="muted">Footnote</text>
               <column background="box"><text align="right">See the terms<fn>The terms are in the appendix.</fn> now</text></column>
               <text font-size="s" color="muted">Wrapped</text>
-              <column background="box"><text align="right">The <span color="alert">first clause</span> covers every order placed after the start of the term, and <span href="https://lpdf.io" color="primary" underline="true">the terms</span> say what <span font="Helvetica-Bold">a notice</span> must hold.</text></column>
+              <column background="box"><text align="right">The <span color="alert">first clause</span> covers every order placed after the start of the term, and <span href="https://lpdf.dev" color="primary" underline="true">the terms</span> say what <span font="Helvetica-Bold">a notice</span> must hold.</text></column>
               <text font-size="s" color="muted">No span</text>
               <column background="box"><text align="right">Notice: clause 4, page 3</text></column>
             </column>
@@ -67,7 +67,7 @@
               <text font-size="s" color="muted">Font</text>
               <column background="box"><text align="center">Paid in <span font="Helvetica-Bold">full</span> on delivery</text></column>
               <text font-size="s" color="muted">Link</text>
-              <column background="box"><text align="center">See <span href="https://lpdf.io" color="primary">the terms</span> now</text></column>
+              <column background="box"><text align="center">See <span href="https://lpdf.dev" color="primary">the terms</span> now</text></column>
               <text font-size="s" color="muted">Underline</text>
               <column background="box"><text align="center">See <span underline="true">the terms</span> now</text></column>
               <text font-size="s" color="muted">Strike</text>
@@ -77,14 +77,14 @@
               <text font-size="s" color="muted">Footnote</text>
               <column background="box"><text align="center">See the terms<fn>The terms are kept with the harbor master.</fn> now</text></column>
               <text font-size="s" color="muted">Wrapped</text>
-              <column background="box"><text align="center">The <span color="alert">first clause</span> covers every order placed after the start of the term, and <span href="https://lpdf.io" color="primary" underline="true">the terms</span> say what <span font="Helvetica-Bold">a notice</span> must hold.</text></column>
+              <column background="box"><text align="center">The <span color="alert">first clause</span> covers every order placed after the start of the term, and <span href="https://lpdf.dev" color="primary" underline="true">the terms</span> say what <span font="Helvetica-Bold">a notice</span> must hold.</text></column>
               <text font-size="s" color="muted">No span</text>
               <column background="box"><text align="center">Notice: clause 4, page 3</text></column>
             </column>
           </row>
         </column>
         <region pin="bottom">
-          <text font-size="s" color="muted" align="center">Page {page} · <span href="https://lpdf.io" color="primary">lpdf.io</span></text>
+          <text font-size="s" color="muted" align="center">Page {page} · <span href="https://lpdf.dev" color="primary">lpdf.dev</span></text>
         </region>
       </layout>
     </section>
@@ -97,7 +97,7 @@
 
           | Item | Right | Center |
           |:-----|------:|:------:|
-          | Oil | Pay **now** or see [terms](https://lpdf.io) | Pay **now** or see [terms](https://lpdf.io) |
+          | Oil | Pay **now** or see [terms](https://lpdf.dev) | Pay **now** or see [terms](https://lpdf.dev) |
           | Wick | *Due* in `30` days | *Due* in `30` days |
           | Plain | 12.00 | 12.00 |
         ]]></markdown-content>

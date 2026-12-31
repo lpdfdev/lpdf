@@ -133,7 +133,7 @@ fn every_line_of_a_justified_paragraph_in_an_embedded_font_but_the_last_ends_at_
 
 #[test]
 fn a_justified_line_with_spans_has_no_overlap_and_even_gaps_in_both_kinds_of_font() {
-    let body = r##"The keepers wrote <span color="#ff0000">every evening</span> in the record, in <span href="https://lpdf.io">a hand</span> that changed every few years, and the oldest entries were kept in a cupboard with <span color="#0000ff">spare wicks</span> and one brass bell that nobody remembered buying."##;
+    let body = r##"The keepers wrote <span color="#ff0000">every evening</span> in the record, in <span href="https://lpdf.dev">a hand</span> that changed every few years, and the oldest entries were kept in a cupboard with <span color="#0000ff">spare wicks</span> and one brass bell that nobody remembered buying."##;
     for embedded in [true, false] {
         let nodes = justified_text_nodes(body, embedded, 300.0);
         let width_of = |text: &str, size: f32| if embedded { face_width(text, size) } else { crate::layout::text_width("Helvetica", text, size) };

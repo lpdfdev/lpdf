@@ -3,7 +3,7 @@ name = "lpdf-wasi"
 version = "0.0.0"
 edition = "2024"
 description = "lpdf — WASI binary entrypoint (all adapters)"
-repository = "https://github.com/lpdfio/lpdf"
+repository = "https://github.com/lpdfdev/lpdf"
 license-file = "../core/LICENSE"
 
 [[bin]]

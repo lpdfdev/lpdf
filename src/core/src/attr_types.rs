@@ -538,7 +538,7 @@ mod tests {
         for (body, takes) in [
             (r#"<column data-value="v"/>"#, "data-source, data-if, data-if-not, data-color, data-background"),
             (r#"<img name="logo" data-value="v"/>"#, "data-name, data-source, data-if, data-if-not"),
-            (r#"<link href="https://lpdf.io" data-value="v"><text>a</text></link>"#, "data-source, data-if, data-if-not, data-href"),
+            (r#"<link href="https://lpdf.dev" data-value="v"><text>a</text></link>"#, "data-source, data-if, data-if-not, data-href"),
             (r#"<divider data-value="v"/>"#, "data-source, data-if, data-if-not, data-color"),
             (r#"<shape type="rect" data-value="v"/>"#, "data-source, data-if, data-if-not, data-fill"),
             (r#"<chart type="bar" data-value="v"/>"#, "data-source, data-if, data-if-not, data-hole-text"),

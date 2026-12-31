@@ -24,12 +24,12 @@ Six packages follow this scheme.  One is the engine, five ship it:
 
 | Package | Repo | Published to |
 |---|---|---|
-| Core (the engine) | `lpdfio/lpdf` | GitHub Releases (wasm, WASI binary) |
-| JS SDK | `lpdfio/lpdf-js` | npm `@lpdfio/lpdf` |
-| .NET SDK | `lpdfio/lpdf-dotnet` | NuGet `Lpdf` |
-| PHP SDK | `lpdfio/lpdf-php` | Packagist `lpdfio/lpdf` |
-| Python SDK | `lpdfio/lpdf-python` | PyPI `lpdfio-lpdf` |
-| VS Code extension | `lpdfio/lpdf-vscode` | VS Code Marketplace `lpdfio.lpdf` |
+| Core (the engine) | `lpdfdev/lpdf` | GitHub Releases (wasm, WASI binary) |
+| JS SDK | `lpdfdev/lpdf-js` | npm `@lpdfdev/lpdf` |
+| .NET SDK | `lpdfdev/lpdf-dotnet` | NuGet `Lpdf` |
+| PHP SDK | `lpdfdev/lpdf-php` | Packagist `lpdfdev/lpdf` |
+| Python SDK | `lpdfdev/lpdf-python` | PyPI `lpdf` |
+| VS Code extension | `lpdfdev/lpdf-vscode` | VS Code Marketplace `lpdfdev.lpdf` |
 
 ---
 
@@ -37,7 +37,7 @@ Six packages follow this scheme.  One is the engine, five ship it:
 
 ### Core release — `vX.Y.0`, everything ships
 
-Publish `vX.Y.0` in `lpdfio/lpdf` through the Releases UI, with typed notes.
+Publish `vX.Y.0` in `lpdfdev/lpdf` through the Releases UI, with typed notes.
 Core's release workflow publishes the engine, then dispatches to the five
 other repos.  Each one publishes its own `X.Y.0` automatically, running the
 new engine.  Nobody releases the SDKs or the extension by hand.
@@ -121,11 +121,11 @@ patch numbers.  This is expected and correct.
 ```
 Example — core 1.3 shipped; packages accumulate their own changes over time:
 
-  @lpdfio/lpdf (npm)        1.3.2   ← 2 js-only fixes since core 1.3
-  lpdfio/lpdf (Packagist)   1.3.5   ← 5 php-only fixes since core 1.3
-  lpdfio-lpdf (PyPI)        1.3.1   ← 1 python-only fix since core 1.3
+  @lpdfdev/lpdf (npm)        1.3.2   ← 2 js-only fixes since core 1.3
+  lpdfdev/lpdf (Packagist)   1.3.5   ← 5 php-only fixes since core 1.3
+  lpdf (PyPI)        1.3.1   ← 1 python-only fix since core 1.3
   Lpdf (NuGet)              1.3.0   ← no .NET-only fixes yet
-  lpdfio.lpdf (VS Code)     1.3.3   ← 3 extension-only changes since core 1.3
+  lpdfdev.lpdf (VS Code)     1.3.3   ← 3 extension-only changes since core 1.3
 
 All five ship core 1.3.0.
 ```

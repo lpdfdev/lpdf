@@ -531,7 +531,7 @@ fn update(pdf: &[u8], out: &[u8]) -> String {
 }
 
 #[test]
-fn an_unlicensed_stamp_draws_the_line_once_in_the_page_corner_over_the_images_and_links_it_to_lpdf_io() {
+fn an_unlicensed_stamp_draws_the_line_once_in_the_page_corner_over_the_images_and_links_it_to_lpdf_dev() {
     let pdf = build(&[LETTER, LETTER], Resources::OnPage, false, None);
     let out = stamped_unlicensed(&pdf, &[("i", quarters(60, 30, &[]))], json!([
         { "image": "i", "page": "1", "x": 72, "y": 72, "width": 60, "height": 30 },
@@ -552,7 +552,7 @@ fn an_unlicensed_stamp_draws_the_line_once_in_the_page_corner_over_the_images_an
     let link = doc.get_dictionary(annots[0].as_reference().unwrap()).unwrap();
     assert_eq!(link.get(b"Subtype").and_then(Object::as_name).unwrap(), b"Link");
     let uri = link.get(b"A").and_then(Object::as_dict).and_then(|a| a.get(b"URI")).and_then(Object::as_str).unwrap();
-    assert_eq!(uri, b"https://lpdf.io");
+    assert_eq!(uri, b"https://lpdf.dev");
     assert!(!link.has(b"F"), "only PDF/A asks for the print flag");
 }
 
@@ -560,7 +560,7 @@ fn an_unlicensed_stamp_draws_the_line_once_in_the_page_corner_over_the_images_an
 fn a_licensed_stamp_draws_no_line() {
     let pdf = build(&[LETTER], Resources::OnPage, false, None);
     let out = stamped(&pdf, &[("i", quarters(60, 30, &[]))], json!([{ "image": "i", "page": "1", "x": 72, "y": 72, "width": 60, "height": 30 }]));
-    assert!(!update(&pdf, &out).contains("lpdf.io") && !drawn(&reopen(&out), 1).contains(" B Q"));
+    assert!(!update(&pdf, &out).contains("lpdf.dev") && !drawn(&reopen(&out), 1).contains(" B Q"));
 }
 
 #[test]
@@ -569,7 +569,7 @@ fn a_line_in_a_tagged_file_has_no_link() {
     let out = stamped_unlicensed(&pdf, &[("seal", seal(64))], json!([{ "image": "seal", "page": "1", "anchor": "bottom-right", "x": -36, "y": -36, "width": 64, "height": 64 }]));
     let doc = reopen(&out);
     assert!(drawn(&doc, 1).contains(" B Q\n"), "the line is drawn");
-    assert!(!update(&pdf, &out).contains("(https://lpdf.io)"), "no link was added");
+    assert!(!update(&pdf, &out).contains("(https://lpdf.dev)"), "no link was added");
 }
 
 #[test]

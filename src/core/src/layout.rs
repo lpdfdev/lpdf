@@ -6949,7 +6949,7 @@ mod tests {
     #[test]
     fn a_markdown_wraps_a_long_link_a_code_span_with_spaces_and_a_long_word_within_its_margin() {
         let pages = markdown_pages(&format!(
-            "A [link whose text is long enough that it has to wrap onto a second line of the page](https://lpdf.io) and \
+            "A [link whose text is long enough that it has to wrap onto a second line of the page](https://lpdf.dev) and \
              `code with spaces that is long enough to need a second line on this page of text, and more` and {WIDE_NAME}{WIDE_NAME}.\n"
         ));
         let texts = text_boxes(&pages[0]);

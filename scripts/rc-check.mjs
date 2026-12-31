@@ -17,7 +17,7 @@
 
 import { execFileSync } from 'node:child_process'
 
-const OWNER = 'lpdfio'
+const OWNER = 'lpdfdev'
 const CORE = 'lpdf'
 // The repos that answer the dispatch, each with the workflow that does: rc.yml, except pages, which
 // opens a PR with the docs' engine copy. Pages' main moves with every docs PR, so a main past the commit

@@ -80,7 +80,7 @@ pub(crate) const SRGB_PROFILE: &[u8] = include_bytes!("../assets/icc/sRGB-v2-mag
 pub(crate) const SRGB_CONDITION: &str = "sRGB IEC61966-2.1";
 
 /// The producer the Info dictionary and the XMP packet both name.
-pub(crate) const PRODUCER: &str = "Lpdf (lpdf.io)";
+pub(crate) const PRODUCER: &str = "Lpdf (lpdf.dev)";
 
 /// The date a file is made, from the render's `created_on`, written with the precision and the time zone it was
 /// given in: a PDF/A file's `CreationDate` and `ModDate` in the Info dictionary and the dates of its XMP packet, and a
@@ -608,7 +608,7 @@ mod tests {
             "<dc:title><rdf:Alt><rdf:li xml:lang=\"x-default\">Q3 &lt;report&gt; &amp; notes</rdf:li></rdf:Alt></dc:title>",
             "<dc:creator><rdf:Seq><rdf:li>Ann Lee</rdf:li></rdf:Seq></dc:creator>",
             "<dc:description><rdf:Alt><rdf:li xml:lang=\"x-default\">Sales</rdf:li></rdf:Alt></dc:description>",
-            "<pdf:Keywords>sales, q3</pdf:Keywords>", "<pdf:Producer>Lpdf (lpdf.io)</pdf:Producer>",
+            "<pdf:Keywords>sales, q3</pdf:Keywords>", "<pdf:Producer>Lpdf (lpdf.dev)</pdf:Producer>",
             "<xmp:CreatorTool>Billing</xmp:CreatorTool>", "<xmp:CreateDate>2026-10-31T09:30:00Z</xmp:CreateDate>",
             "<xmp:ModifyDate>2026-10-31T09:30:00Z</xmp:ModifyDate>",
         ] {

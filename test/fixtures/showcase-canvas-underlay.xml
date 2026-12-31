@@ -154,7 +154,7 @@
           <text font-size="m">Yours faithfully,</text>
           <column height="30pt"/>
           <text font-size="m" font="Helvetica-Bold">The LPDF Team</text>
-          <text font-size="s" color="muted">lpdf.io</text>
+          <text font-size="s" color="muted">lpdf.dev</text>
         </column>
       </layout>
     </section>
