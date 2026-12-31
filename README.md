@@ -87,7 +87,7 @@ composer require lpdfdev/lpdf
 
 ## VS Code extension
 
-[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=lpdfdev.lpdf)  -  [Open VSX](https://open-vsx.org/extension/lpdfdev/lpdf)
+[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=lpdfdev.lpdf-vscode)  -  [Open VSX](https://open-vsx.org/extension/lpdfdev/lpdf-vscode)
 
 A PDF viewer, a PDF preview and export for Markdown files, a visual diff for PDFs, and an editor for Lpdf's XML with a live preview.
 
