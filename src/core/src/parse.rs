@@ -6284,7 +6284,7 @@ mod tests {
         assert_eq!(err, format!("<b> at line 1, col 82: unknown element in <text>, {TEXT_HOLDS}"));
         for (body, tag) in [
             ("<text>A<br/>B</text>", "<br>"),
-            (r#"<text>See <a href="https://lpdf.io">the site</a></text>"#, "<a>"),
+            (r#"<text>See <a href="https://lpdf.dev">the site</a></text>"#, "<a>"),
             ("<text>A<column/></text>", "<column>"),
             ("<text>A<code>b</code></text>", "<code>"),
         ] {

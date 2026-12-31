@@ -405,7 +405,7 @@ fn the_output_holds_no_annotation_and_a_link_or_a_popup_draws_nothing() {
     let id = builder.page(LETTER, "links");
     builder.annotate(id, dictionary! {
         "Type" => "Annot", "Subtype" => "Link", "F" => 4, "Rect" => rect([0.0, 0.0, 50.0, 10.0]),
-        "A" => dictionary! { "S" => "URI", "URI" => Object::string_literal("https://lpdf.io") },
+        "A" => dictionary! { "S" => "URI", "URI" => Object::string_literal("https://lpdf.dev") },
     });
     let appearance = builder.appearance([0.0, 0.0, 10.0, 10.0], "popup");
     builder.annotate(id, dictionary! {
@@ -988,7 +988,7 @@ fn annotations_sample() -> Vec<u8> {
     square(&mut builder, id, 2, "0.5 0.5 0.5", [272.0, 500.0]);
     builder.annotate(id, dictionary! {
         "Type" => "Annot", "Subtype" => "Link", "F" => 4, "Rect" => rect([72.0, 400.0, 250.0, 430.0]), "Border" => vec![1.into(), 1.into(), 3.into()],
-        "A" => dictionary! { "S" => "URI", "URI" => Object::string_literal("https://lpdf.io") },
+        "A" => dictionary! { "S" => "URI", "URI" => Object::string_literal("https://lpdf.dev") },
     });
     // An appearance whose box is far from the origin and turned by its own matrix, placed by its rectangle.
     let turned = builder.doc.add_object(Stream::new(

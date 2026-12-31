@@ -1,4 +1,4 @@
-// The check for the JS SDK (`@lpdfio/lpdf`), run in this process.
+// The check for the JS SDK (`@lpdfdev/lpdf`), run in this process.
 //
 // The code the generator writes is a program: an import of what it uses, the engine, the document as an expression
 // and the render. The expression is run as a function of the imported names, and the engine here renders both it and

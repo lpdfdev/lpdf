@@ -1,4 +1,4 @@
-// The check for the Java SDK (`io.lpdf:lpdf`): one program that runs every document, compiled against the SDK's jar.
+// The check for the Java SDK (`dev.lpdf:lpdf`): one program that runs every document, compiled against the SDK's jar.
 //
 // The code the generator writes is a class `Main`, whose `main` has the engine, the document as `var doc = …;` and the
 // render, and for a large document the methods that hold its sections. Each document becomes a class of its own,
@@ -32,7 +32,7 @@ export function shape(index, code) {
         .replace(TAIL, '\n\n        return doc;\n    }');
 }
 
-const CHECK = (createdOn) => `import io.lpdf.*;
+const CHECK = (createdOn) => `import dev.lpdf.*;
 import java.lang.reflect.InvocationTargetException;
 import java.nio.file.Files;
 import java.nio.file.Path;

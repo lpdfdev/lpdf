@@ -70,8 +70,8 @@
             <img name="chart" width="160pt" />
             <img name="badge" width="70pt" radius="35pt" />
           </row>
-          <link href="https://lpdf.io">
-            <text font="sans" font-size="11pt" color="primary">lpdf.io — a link, which a PDF/X file prints and does not make clickable</text>
+          <link href="https://lpdf.dev">
+            <text font="sans" font-size="11pt" color="primary">lpdf.dev — a link, which a PDF/X file prints and does not make clickable</text>
           </link>
         </column>
       </layout>
@@ -94,7 +94,7 @@
             <tr><td padding="4pt 6pt"><text>Linen shirt</text></td><td padding="4pt 6pt"><text>€49</text></td></tr>
             <tr><td padding="4pt 6pt"><text>Canvas bag</text></td><td padding="4pt 6pt"><text>€29</text></td></tr>
           </table>
-          <barcode type="qr" data="https://lpdf.io" width="80pt" color="rich-black" />
+          <barcode type="qr" data="https://lpdf.dev" width="80pt" color="rich-black" />
           <text font="sans" font-size="9pt" color="muted">Кириллица и латиница — Montserrat, embedded.</text>
         </column>
       </layout>

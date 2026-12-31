@@ -30,7 +30,7 @@
           <text font="heading" font-size="20pt" color="ink">Statement for October</text>
           <text font-size="11pt">The balance, the payments and the fees of the month. The details are on
             <span href="#details" color="primary" underline="true">page 2</span>, and the terms at
-            <span href="https://lpdf.io" color="primary" underline="true">lpdf.io</span>.</text>
+            <span href="https://lpdf.dev" color="primary" underline="true">lpdf.dev</span>.</text>
         </column>
       </layout>
     </section>

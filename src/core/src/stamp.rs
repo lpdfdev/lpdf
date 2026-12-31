@@ -531,7 +531,7 @@ impl Attribution {
         )
     }
 
-    /// The link to lpdf.io over the line at `[left, top]`, with slack below and above, as a render's has. On a PDF/A
+    /// The link to lpdf.dev over the line at `[left, top]`, with slack below and above, as a render's has. On a PDF/A
     /// file it prints, as PDF/A asks of every annotation.
     fn link(&self, geometry: &Geometry, [left, top]: [f32; 2], print: bool) -> Dictionary {
         let (x1, y1) = geometry.point(left, top - 2.0);

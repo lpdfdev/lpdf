@@ -591,7 +591,7 @@ fn a_column_goes_on_after_a_first_child_taller_than_a_page() {
 #[test]
 fn a_link_is_cut_at_the_clip_and_a_field_below_it_dropped() {
     let body = format!(
-        r#"<column paginate="no"><field type="text" name="above" height="24pt" /><frame height="680pt" /><link href="https://lpdf.io"><text>{}</text></link><field type="text" name="below" height="24pt" /></column>"#,
+        r#"<column paginate="no"><field type="text" name="above" height="24pt" /><frame height="680pt" /><link href="https://lpdf.dev"><text>{}</text></link><field type="text" name="below" height="24pt" /></column>"#,
         words("w", 400),
     );
     let tree = render(&body);

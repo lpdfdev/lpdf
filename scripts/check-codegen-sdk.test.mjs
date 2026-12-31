@@ -18,11 +18,11 @@ import * as php from './lib/codegen-check/php.mjs';
 import * as python from './lib/codegen-check/python.mjs';
 
 // What the code generator writes for `<lpdf version="1"><document><section><layout><text>Hi</text></layout></section></document></lpdf>`.
-const JS = "import { L, NoAttr } from '@lpdfio/lpdf'\n\nconst engine = L.engine()\n\nconst doc = L.document(NoAttr, [\n    L.section(NoAttr, [\n        L.layout(NoAttr, [\n            L.text(NoAttr, ['Hi']),\n        ]),\n    ]),\n])\n\nconst pdf = await engine.render(doc)\n";
+const JS = "import { L, NoAttr } from '@lpdfdev/lpdf'\n\nconst engine = L.engine()\n\nconst doc = L.document(NoAttr, [\n    L.section(NoAttr, [\n        L.layout(NoAttr, [\n            L.text(NoAttr, ['Hi']),\n        ]),\n    ]),\n])\n\nconst pdf = await engine.render(doc)\n";
 const DOTNET = 'using Lpdf;\nusing static Lpdf.L;\n\nvar engine = L.Engine();\n\nvar doc = L.Document(NoAttr, [\n    L.Section(NoAttr, [\n        L.Layout(NoAttr, [\n            L.Text(NoAttr, ["Hi"]),\n        ]),\n    ]),\n]);\n\nvar pdf = engine.Render(doc);\n';
 const PHP = "<?php\n\nrequire_once 'vendor/autoload.php';\n\nuse Lpdf\\L;\nuse const Lpdf\\NoAttr;\n\n$engine = L::engine();\n\n$doc = L::document(NoAttr, [\n    L::section(NoAttr, [\n        L::layout(NoAttr, [\n            L::text(NoAttr, ['Hi']),\n        ]),\n    ]),\n]);\n\n$pdf = $engine->render($doc);\n";
 const PYTHON = "from lpdf import L, NoAttr\n\nengine = L.engine()\n\ndoc = L.document(NoAttr, [\n    L.section(NoAttr, [\n        L.layout(NoAttr, [\n            L.text(NoAttr, ['Hi'])\n        ])\n    ])\n])\n\npdf = engine.render(doc)\n";
-const JAVA = 'import io.lpdf.*;\nimport java.util.List;\nimport static io.lpdf.L.NoAttr;\n\npublic class Main {\n    public static void main(String[] args) {\n        var engine = L.engine();\n\n        var doc = L.document(NoAttr, List.of(\n            L.section(NoAttr, List.of(\n                L.layout(NoAttr, List.of(\n                    L.text(NoAttr, List.of("Hi"))\n                ))\n            ))\n        ));\n\n        byte[] pdf = engine.render(doc);\n    }\n}\n';
+const JAVA = 'import dev.lpdf.*;\nimport java.util.List;\nimport static dev.lpdf.L.NoAttr;\n\npublic class Main {\n    public static void main(String[] args) {\n        var engine = L.engine();\n\n        var doc = L.document(NoAttr, List.of(\n            L.section(NoAttr, List.of(\n                L.layout(NoAttr, List.of(\n                    L.text(NoAttr, List.of("Hi"))\n                ))\n            ))\n        ));\n\n        byte[] pdf = engine.render(doc);\n    }\n}\n';
 
 test('JS: the imported names and the expression of the document', () => {
     const { names, expression } = node.shape(JS);

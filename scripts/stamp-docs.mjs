@@ -1,4 +1,4 @@
-// Records which core the lpdf.io docs describe, for the docs header to show: the last release this
+// Records which core the lpdf.dev docs describe, for the docs header to show: the last release this
 // checkout is built on, how many commits it is past that release, and the commit. Run by
 // `make build-pages` and `make dev-pages`, which are what copy the engine into the pages tree.
 //

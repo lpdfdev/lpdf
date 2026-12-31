@@ -12,7 +12,7 @@ LPDF_DEV_PUBLIC_KEY := 79b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910ba
 LPDF_PUBLIC_KEY ?= $(LPDF_DEV_PUBLIC_KEY)
 export LPDF_PUBLIC_KEY
 
-# The lpdf.io site, checked out under repos/, and the portal UI outside this repo that builds its bundles.
+# The lpdf.dev site, checked out under repos/, and the portal UI outside this repo that builds its bundles.
 PAGES_DIR     ?= repos/lpdf-pages
 PORTAL_UI_DIR ?= ../codesense/portal/ui
 
@@ -493,12 +493,12 @@ clone-adapters:
 	@echo "-------------------------------"
 	@echo ">>> Cloning adapter repos into repos/..."
 	@echo ""
-	git clone https://github.com/lpdfio/lpdf-js     repos/lpdf-js
-	git clone https://github.com/lpdfio/lpdf-dotnet repos/lpdf-dotnet
-	git clone https://github.com/lpdfio/lpdf-python repos/lpdf-python
-	git clone https://github.com/lpdfio/lpdf-php    repos/lpdf-php
-	git clone https://github.com/lpdfio/lpdf-java   repos/lpdf-java
-	git clone https://github.com/lpdfio/lpdf-vscode repos/lpdf-vscode
+	git clone https://github.com/lpdfdev/lpdf-js     repos/lpdf-js
+	git clone https://github.com/lpdfdev/lpdf-dotnet repos/lpdf-dotnet
+	git clone https://github.com/lpdfdev/lpdf-python repos/lpdf-python
+	git clone https://github.com/lpdfdev/lpdf-php    repos/lpdf-php
+	git clone https://github.com/lpdfdev/lpdf-java   repos/lpdf-java
+	git clone https://github.com/lpdfdev/lpdf-vscode repos/lpdf-vscode
 
 clean-wasm:
 	@echo ""
@@ -669,7 +669,7 @@ package-vscode: build-vscode
 	@echo "-------------------------------"
 	@echo ">>> Packaging VS Code extension..."
 	@echo ""
-	cd repos/lpdf-vscode && npx vsce package --out lpdf.vsix --baseContentUrl https://github.com/lpdfio/lpdf-vscode/raw/HEAD
+	cd repos/lpdf-vscode && npx vsce package --out lpdf.vsix --baseContentUrl https://github.com/lpdfdev/lpdf-vscode/raw/HEAD
 
 # `code`, not code.cmd: the Mac has only `code`, and on Windows Git's sh runs the `code` script that sits next to
 # code.cmd. It has to be on PATH (on the Mac: "Install 'code' command in PATH" in VS Code's command palette).
@@ -771,7 +771,7 @@ stamp-pages-docs:
 
 # ── Examples ─────────────────────────────────────────────────────────────────
 # examples/ holds the seven examples, from the admission letter to the book, and is the one source of them. The VS Code
-# extension offers them as templates (repos/lpdf-vscode/templates), and the demo on lpdf.io and the docs show them (both in
+# extension offers them as templates (repos/lpdf-vscode/templates), and the demo on lpdf.dev and the docs show them (both in
 # $(PAGES_DIR)); sync-examples copies them to all three, and build-pages runs it. The docs build renders each one to
 # a PDF itself, with the engine of the site, for the viewer on its page. check-examples-sync fails if a copy is not what
 # sync-examples would write.
@@ -816,7 +816,7 @@ check-pages-docs:
 
 # ── Pages asset sync ──────────────────────────────────────────────────────────
 # The engine copy of the pages tree, built with no trusted key, so it accepts no license key. lpdf-pages tracks the
-# copy that build-pages and dev-pages write there and deploys it to lpdf.io, where an engine that trusts the dev pair
+# copy that build-pages and dev-pages write there and deploys it to lpdf.dev, where an engine that trusts the dev pair
 # would accept keys signed with the portal tests' seed. The demo and the docs pass no license key.
 build-pages-engine:
 	@echo ""

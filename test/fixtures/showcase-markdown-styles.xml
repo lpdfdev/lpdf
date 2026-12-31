@@ -91,7 +91,7 @@
           - Square bullets from the `li` rule
           - A gap of `s` between items
             - A nested list, with the same indent
-          - [A link](https://lpdf.io) without an underline
+          - [A link](https://lpdf.dev) without an underline
 
           > A quote on a wash, with a blue bar the height of the box and padding of its own.
 

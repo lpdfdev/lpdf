@@ -1,6 +1,6 @@
 # Quarterly review
 
-Some *emphasis*, some **strong** text, a ~~deleted~~ word, a [link](https://lpdf.io) and `inline code`, and one ***bold italic*** word. A paragraph runs on for a few lines so that the line spacing and the size of the text can be judged against the headings above it and the blocks below it.
+Some *emphasis*, some **strong** text, a ~~deleted~~ word, a [link](https://lpdf.dev) and `inline code`, and one ***bold italic*** word. A paragraph runs on for a few lines so that the line spacing and the size of the text can be judged against the headings above it and the blocks below it.
 
 ## Second level
 

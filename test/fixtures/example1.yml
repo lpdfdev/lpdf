@@ -21,7 +21,7 @@ document:
                   attr: { font-size: m }
                   runs:
                     - span:
-                        attr: { href: https://lpdf.io, font: Helvetica-Bold }
+                        attr: { href: https://lpdf.dev, font: Helvetica-Bold }
                         _: lpdf
                     - " is a declarative PDF layout engine that maps XML directly\
                       \ to PDF primitives. It runs natively in Rust on the server\

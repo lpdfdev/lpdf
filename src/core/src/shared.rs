@@ -113,7 +113,7 @@ pub(crate) fn render_doc_shared(
         serde_json::json!({
             "type": "lpdf:watermark",
             "text": "Lpdf",
-            "url":  "https://lpdf.io"
+            "url":  "https://lpdf.dev"
         })
     };
 

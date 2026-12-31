@@ -3,7 +3,7 @@ name = "lpdf-ffi"
 version = "0.0.0"
 edition = "2024"
 description = "lpdf — native library for hosts that call the engine through C, such as PHP's FFI (Linux)"
-repository = "https://github.com/lpdfio/lpdf"
+repository = "https://github.com/lpdfdev/lpdf"
 license-file = "../core/LICENSE"
 # The trusted license keys, as the WASI binary has them.
 build = "../core-wasi/build.rs"

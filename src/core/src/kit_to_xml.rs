@@ -1555,9 +1555,9 @@ mod tests {
     #[test]
     fn link_is_written_with_href() {
         let json = doc_with_layout_child(
-            r#"{"type":"link","attrs":{"href":"https://lpdf.io"},"nodes":[{"type":"text","attrs":{},"nodes":["x"]}]}"#,
+            r#"{"type":"link","attrs":{"href":"https://lpdf.dev"},"nodes":[{"type":"text","attrs":{},"nodes":["x"]}]}"#,
         );
-        assert!(kit_to_xml(&json).unwrap().contains(r#"<link href="https://lpdf.io">"#));
+        assert!(kit_to_xml(&json).unwrap().contains(r#"<link href="https://lpdf.dev">"#));
         let (from_tree, from_xml) = rendered_both_ways(&json);
         assert_eq!(from_tree, from_xml);
     }
@@ -1565,7 +1565,7 @@ mod tests {
     #[test]
     fn link_url_is_not_an_alias_for_href() {
         let json = doc_with_layout_child(
-            r#"{"type":"link","attrs":{"url":"https://lpdf.io"},"nodes":[{"type":"text","attrs":{},"nodes":["x"]}]}"#,
+            r#"{"type":"link","attrs":{"url":"https://lpdf.dev"},"nodes":[{"type":"text","attrs":{},"nodes":["x"]}]}"#,
         );
         let err = crate::parse::parse_tree(&json).err().expect("a link with url and no href is rejected");
         assert!(err.contains("href"), "{err}");

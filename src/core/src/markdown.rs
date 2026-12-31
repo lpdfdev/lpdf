@@ -1830,10 +1830,10 @@ mod tests {
 
     #[test]
     fn inline_code_is_a_code_span_and_a_link_is_a_span_with_its_target() {
-        let nodes = nodes("see `x` and [the docs](https://lpdf.io) or [up](#intro)\n");
+        let nodes = nodes("see `x` and [the docs](https://lpdf.dev) or [up](#intro)\n");
         let runs = &nodes[0].text_runs;
         assert_eq!((runs[1].text.as_str(), runs[1].font.as_deref(), runs[1].background.as_deref()), ("x", Some("Courier"), Some("#ffffff")));
-        assert_eq!((runs[3].text.as_str(), runs[3].href.as_deref(), runs[3].underline), ("the docs", Some("https://lpdf.io"), true));
+        assert_eq!((runs[3].text.as_str(), runs[3].href.as_deref(), runs[3].underline), ("the docs", Some("https://lpdf.dev"), true));
         assert_eq!(runs[5].href.as_deref(), Some("#intro"));
     }
 
@@ -1905,7 +1905,7 @@ mod tests {
         for markdown in [
             "before ![x](https://example.com/a.png) after\n",
             "before <img src=\"https://example.com/a.png\" width=\"10\"> after\n",
-            "before <a href=\"https://lpdf.io\"><img src=\"HTTPS://example.com/a.png\"></a> after\n",
+            "before <a href=\"https://lpdf.dev\"><img src=\"HTTPS://example.com/a.png\"></a> after\n",
         ] {
             let nodes = nodes(markdown);
             assert_eq!(nodes.len(), 1, "{markdown}");
@@ -1925,7 +1925,7 @@ mod tests {
 
     #[test]
     fn an_html_block_is_a_paragraph_of_its_words_with_its_blocks_on_lines_of_their_own() {
-        let readme = "<p align=\"center\">\n  <a href=\"https://lpdf.io\">\n    <b>Lpdf</b> &amp; friends\n  </a>\n</p>\n\n<h2 align=\"center\">Second</h2><p>and third</p>\n\nafter\n";
+        let readme = "<p align=\"center\">\n  <a href=\"https://lpdf.dev\">\n    <b>Lpdf</b> &amp; friends\n  </a>\n</p>\n\n<h2 align=\"center\">Second</h2><p>and third</p>\n\nafter\n";
         let nodes = nodes(readme);
         assert_eq!(nodes.len(), 3);
         assert_eq!(words(&nodes[0]), "Lpdf & friends");
@@ -2101,7 +2101,7 @@ mod tests {
 
     #[test]
     fn what_is_not_a_tag_is_not_raw_html() {
-        for markdown in ["`<Biller>` here\n", "\\<Biller> here\n", "&lt;Biller&gt; here\n", "<https://lpdf.io> here\n", "1 < 2 and 3 > 2\n"] {
+        for markdown in ["`<Biller>` here\n", "\\<Biller> here\n", "&lt;Biller&gt; here\n", "<https://lpdf.dev> here\n", "1 < 2 and 3 > 2\n"] {
             assert!(parse(&document("", "", markdown)).is_ok(), "{markdown}");
         }
     }

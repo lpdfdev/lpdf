@@ -210,7 +210,7 @@ fn a_pdfx_file_has_no_annotations_and_its_links_print_as_text() {
     // The outline is not an annotation, and stays.
     assert!(pdf.contains("/Outlines"), "the bookmarks");
     // The link's words are drawn as in a link: the same content as a document whose link is a plain column.
-    let plain = fixture().replace(r#"<link href="https://lpdf.io">"#, "<column>").replace("</link>", "</column>");
+    let plain = fixture().replace(r#"<link href="https://lpdf.dev">"#, "<column>").replace("</link>", "</column>");
     assert_eq!(content_streams(&with), content_streams(&render(&plain).expect("renders")));
 }
 
@@ -452,7 +452,7 @@ fn a_cmyk_color_with_a_profile_that_is_not_cmyk_is_an_error() {
 
 #[test]
 fn pdfx_combines_with_pdfua_and_its_links_are_text() {
-    let xml = document("", "", r#"<text role="h1">Lpdf</text><link href="https://lpdf.io"><text>Link</text></link>"#)
+    let xml = document("", "", r#"<text role="h1">Lpdf</text><link href="https://lpdf.dev"><text>Link</text></link>"#)
         .replace(r#"<meta title="Flyer"/>"#, r#"<meta title="Flyer" lang="en"/>"#)
         .replace(r#"pdfx="4""#, r#"pdfua="1" pdfx="4""#);
     let pdf = text(&render(&xml).expect("renders"));

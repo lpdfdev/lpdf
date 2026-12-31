@@ -1319,7 +1319,7 @@ mod tests {
     fn unlicensed_pdf_embeds_the_attribution_face_and_links_to_lpdf() {
         let pdf = LpdfEngine::render_xml_to_pdf(&minimal(""), None, "", 0, false).unwrap();
         assert!(pdf_contains(&pdf, pdf::ATTRIBUTION_FONT_KEY.as_bytes()));
-        assert!(pdf_contains(&pdf, b"https://lpdf.io"));
+        assert!(pdf_contains(&pdf, b"https://lpdf.dev"));
     }
 
     #[test]
@@ -1358,7 +1358,7 @@ mod tests {
             &doc.meta, doc.paints(), None, true, &doc.output, &[], None,
         ).unwrap();
         assert!(!pdf_contains(&pdf, pdf::ATTRIBUTION_FONT_KEY.as_bytes()));
-        assert!(!pdf_contains(&pdf, b"https://lpdf.io"));
+        assert!(!pdf_contains(&pdf, b"https://lpdf.dev"));
     }
 
     #[test]
@@ -1730,7 +1730,7 @@ mod tests {
         <output encrypt="rc4-128"/>
         <section><layout margin="28pt"><column gap="m">
             <text>Invoice 2026-0412</text>
-            <link href="https://lpdf.io/docs"><text>lpdf.io/docs</text></link>
+            <link href="https://lpdf.dev/docs"><text>lpdf.dev/docs</text></link>
             <text><span href="https://example.com/invoices?id=2026-0412">The invoice online</span></text>
         </column></layout></section></document></lpdf>"#;
 

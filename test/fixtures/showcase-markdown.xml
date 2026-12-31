@@ -30,7 +30,7 @@
         <markdown-content><![CDATA[
           # Markdown in a PDF
 
-          Some *emphasis*, some **strong** text, a ~~deleted~~ word, a [link](https://lpdf.io) and `inline code`,
+          Some *emphasis*, some **strong** text, a ~~deleted~~ word, a [link](https://lpdf.dev) and `inline code`,
           and one ***bold italic*** word. A soft break
           is a space, but a break<br>starts a new line.
 

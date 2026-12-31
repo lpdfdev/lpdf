@@ -56,7 +56,7 @@ const SDK = {
     node: path.join(repositories.node ?? 'repos/lpdf-js', 'src'),
     python: path.join(repositories.python ?? 'repos/lpdf-python', 'src/lpdf'),
     php: path.join(repositories.php ?? 'repos/lpdf-php', 'src'),
-    // One package, io.lpdf, for the whole API, so that `import io.lpdf.*;` brings every class a document names.
+    // One package, dev.lpdf, for the whole API, so that `import dev.lpdf.*;` brings every class a document names.
     java: path.join(repositories.java ?? 'repos/lpdf-java', 'src/main/java/io/lpdf'),
 };
 
@@ -243,7 +243,7 @@ function javadoc(text, indent) {
     return one.length <= 120 ? [one] : [`${indent}/**`, ...wrap(javaText(text), 120, `${indent} * `), `${indent} */`];
 }
 
-const JAVA_HEADER = [...HEADER.map((h) => `// ${h}`), 'package io.lpdf;', ''];
+const JAVA_HEADER = [...HEADER.map((h) => `// ${h}`), 'package dev.lpdf;', ''];
 
 /** The setters of an attribute: one, or one for each type of a name or a number. */
 function javaSetters(cls, a) {

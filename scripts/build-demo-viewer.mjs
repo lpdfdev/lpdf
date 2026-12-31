@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Builds the PDF viewer page of the demo on lpdf.io from the viewer of the VS Code extension, so the two are one:
+// Builds the PDF viewer page of the demo on lpdf.dev from the viewer of the VS Code extension, so the two are one:
 //
 //   repos/lpdf-vscode/media/viewer/        the vendored PDF.js viewer, and the files that make it Lpdf's (lpdf-host.mjs,
 //                                   lpdf-toolbar.mjs, lpdf-theme.css, ...)
 //   repos/lpdf-vscode/dist/viewer-html.js  the function that builds the page the extension shows it in; compiled by
 //                                   `npm run build` in repos/lpdf-vscode
 //
-// What it writes, in <pages>/ui/demo/viewer/ (the demo copies that folder to lpdf.io):
+// What it writes, in <pages>/ui/demo/viewer/ (the demo copies that folder to lpdf.dev):
 //
 //   index.html       the page, from the same function as the extension's, for a plain web page: the CSP names 'self'
 //                    in place of a webview's source, and the files are addressed relative to the page
@@ -63,7 +63,7 @@ const html = buildViewerHtml({
 }).replace('<script type="module"', '<script src="./viewer-shim.js"></script>\n    <script type="module"');
 if (!html.includes('viewer-shim.js')) fail('could not place the shim in the page: the module script of buildViewerHtml has changed');
 
-const shim = `// Stands in, for the viewer page of the demo on lpdf.io, for what VS Code gives a webview. Written by
+const shim = `// Stands in, for the viewer page of the demo on lpdf.dev, for what VS Code gives a webview. Written by
 // scripts/build-demo-viewer.mjs of the lpdf repository; do not edit it here.
 //
 // lpdf-host.mjs talks to the extension host through acquireVsCodeApi(). Here the page is in an iframe of the

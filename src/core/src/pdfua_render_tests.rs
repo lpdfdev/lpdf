@@ -265,7 +265,7 @@ fn the_digits_of_a_barcode_are_an_error() {
 
 #[test]
 fn a_link_that_wraps_is_one_link_described_by_all_its_words() {
-    let xml = document(r#"<column width="120pt"><text>See <span href="https://lpdf.io/docs">the guide to accessible documents on the site</span> for more.</text></column>"#);
+    let xml = document(r#"<column width="120pt"><text>See <span href="https://lpdf.dev/docs">the guide to accessible documents on the site</span> for more.</text></column>"#);
     let pdf = text(&render(&xml).expect("renders"));
     // The render is unlicensed, so the attribution line has a link, and an element, of its own.
     let parts = count(&pdf, "/Subtype /Link") - 1;
@@ -278,7 +278,7 @@ fn a_link_that_wraps_is_one_link_described_by_all_its_words() {
 fn a_link_that_runs_onto_the_next_page_is_one_link_described_by_all_its_words() {
     let lines = "<text>A line.</text>".repeat(48);
     let words: Vec<String> = (0..150).map(|i| format!("word{i}")).collect();
-    let xml = document(&format!(r#"{lines}<text>See <span href="https://lpdf.io/docs">{}</span> for more.</text>"#, words.join(" ")));
+    let xml = document(&format!(r#"{lines}<text>See <span href="https://lpdf.dev/docs">{}</span> for more.</text>"#, words.join(" ")));
     let pdf = text(&render(&xml).expect("renders"));
     assert!(count(&pdf, "/Type /Page\n") >= 2, "the link runs onto the next page");
     let all = format!("/Contents ({})", words.join(" "));

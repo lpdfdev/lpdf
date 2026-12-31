@@ -3,7 +3,7 @@ name = "lpdf"
 version = "0.0.0"
 edition = "2024"
 description = "lpdf — PDF layout engine (WASM)"
-repository = "https://github.com/lpdfio/lpdf"
+repository = "https://github.com/lpdfdev/lpdf"
 license-file = "LICENSE"
 
 [lib]

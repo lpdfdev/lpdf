@@ -25,7 +25,7 @@
               Annual Report 2026
             </text>
             <text width="fill" font-size="s" color="accent" align="right">
-              lpdf.io
+              lpdf.dev
             </text>
           </row>
         </column>
@@ -39,7 +39,7 @@
           <row>
             <text font-size="xs" color="muted">Confidential — For internal use only</text>
             <text width="fill" font-size="xs" color="muted" align="right">
-              lpdf.io · PDF generation API
+              lpdf.dev · PDF generation API
             </text>
           </row>
         </column>
