@@ -57,7 +57,7 @@ const SDK = {
     python: path.join(repositories.python ?? 'repos/lpdf-python', 'src/lpdf'),
     php: path.join(repositories.php ?? 'repos/lpdf-php', 'src'),
     // One package, dev.lpdf, for the whole API, so that `import dev.lpdf.*;` brings every class a document names.
-    java: path.join(repositories.java ?? 'repos/lpdf-java', 'src/main/java/io/lpdf'),
+    java: path.join(repositories.java ?? 'repos/lpdf-java', 'src/main/java/dev/lpdf'),
 };
 
 // The rules a `<markdown-styles>` holds, each an element of its own in the schema.
