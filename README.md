@@ -49,10 +49,10 @@ npm install @lpdfdev/lpdf
 
 ### Python
 
-[github.com/lpdfdev/lpdf-python](https://github.com/lpdfdev/lpdf-python)  -  PyPI package [`lpdf`](https://pypi.org/project/lpdf/)  -  Python 3.11+
+[github.com/lpdfdev/lpdf-python](https://github.com/lpdfdev/lpdf-python)  -  PyPI package [`lpdfdev-lpdf`](https://pypi.org/project/lpdfdev-lpdf/)  -  Python 3.11+
 
 ```bash
-pip install lpdf
+pip install lpdfdev-lpdf
 ```
 
 ### Java

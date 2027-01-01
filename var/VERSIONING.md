@@ -28,7 +28,7 @@ Six packages follow this scheme.  One is the engine, five ship it:
 | JS SDK | `lpdfdev/lpdf-js` | npm `@lpdfdev/lpdf` |
 | .NET SDK | `lpdfdev/lpdf-dotnet` | NuGet `Lpdf` |
 | PHP SDK | `lpdfdev/lpdf-php` | Packagist `lpdfdev/lpdf` |
-| Python SDK | `lpdfdev/lpdf-python` | PyPI `lpdf` |
+| Python SDK | `lpdfdev/lpdf-python` | PyPI `lpdfdev-lpdf` |
 | VS Code extension | `lpdfdev/lpdf-vscode` | VS Code Marketplace `lpdfdev.lpdf-vscode` |
 
 ---
@@ -123,7 +123,7 @@ Example — core 1.3 shipped; packages accumulate their own changes over time:
 
   @lpdfdev/lpdf (npm)        1.3.2   ← 2 js-only fixes since core 1.3
   lpdfdev/lpdf (Packagist)   1.3.5   ← 5 php-only fixes since core 1.3
-  lpdf (PyPI)        1.3.1   ← 1 python-only fix since core 1.3
+  lpdfdev-lpdf (PyPI)        1.3.1   ← 1 python-only fix since core 1.3
   Lpdf (NuGet)              1.3.0   ← no .NET-only fixes yet
   lpdfdev.lpdf-vscode (VS Code) 1.3.3   ← 3 extension-only changes since core 1.3
 
