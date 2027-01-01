@@ -19,12 +19,12 @@ const fakeApi = url => {
             ],
         };
     }
-    if (url === 'https://packagist.org/packages/lpdfio/lpdf.json') return { package: { downloads: { total: 94 } } };
+    if (url === 'https://packagist.org/packages/lpdfdev/lpdf.json') return { package: { downloads: { total: 94 } } };
     if (url.startsWith('https://marketplace.visualstudio.com/')) {
         const stats = [['install', 12], ['updateCount', 38], ['downloadCount', 334]].map(([statisticName, value]) => ({ statisticName, value }));
         return { results: [{ extensions: [{ statistics: stats }] }] };
     }
-    if (url === 'https://open-vsx.org/api/lpdfio/lpdf') return { downloadCount: 944 };
+    if (url === 'https://open-vsx.org/api/lpdfdev/lpdf-vscode') return { downloadCount: 944 };
     throw new Error(`unexpected ${url}`);
 };
 
@@ -41,7 +41,7 @@ const nugetFeed = (id, total) => {
         + `<m:count>${entries.length}</m:count>${entries.join('')}</feed>`;
 };
 
-const NUGET_TOTALS = { Lpdf: 23, 'Lpdfio.Lpdf': 4177 };
+const NUGET_TOTALS = { Lpdf: 23 };
 
 const fakeFeed = (totals = NUGET_TOTALS) => async url => {
     const id = /FindPackagesById\(\)\?id='([^']+)'$/.exec(url)?.[1];
@@ -52,7 +52,7 @@ const fakeFeed = (totals = NUGET_TOTALS) => async url => {
 test('collect gives one row per registry with its all-time total', async () => {
     const rows = await collect(async url => fakeApi(url), NOW, fakeFeed());
     assert.deepEqual(rows.map(r => [r.registry, r.downloads]), [
-        ['npm', 500], ['PyPI', 107], ['Packagist', 94], ['NuGet', 4200],
+        ['npm', 500], ['PyPI', 107], ['Packagist', 94], ['NuGet', 23],
         ['Maven Central', undefined], ['VS Marketplace', 12], ['Open VSX', 944],
     ]);
     assert.match(rows[1].note, /with mirrors 9,000; data starts 2026-09-01/);
@@ -69,38 +69,58 @@ test('a registry that fails shows its error and the others still report', async 
     assert.equal(rows[0].error, 'npm is down');
     assert.equal(rows[2].downloads, 94);
     const text = renderTable(rows);
-    assert.match(text, /npm +@lpdfio\/lpdf +error +npm is down/);
-    assert.match(text, /Total +5,357 +1 of 7 registries failed/);
+    assert.match(text, /npm +@lpdfdev\/lpdf +error +npm is down/);
+    assert.match(text, /Total +1,180 +1 of 7 registries failed/);
 });
 
 test('the table shows a dash for a registry with no count, and a total that skips it', async () => {
     const text = renderTable(await collect(async url => fakeApi(url), NOW, fakeFeed()));
-    assert.match(text, /Maven Central +io\.lpdf:lpdf +- +no public stats API/);
-    assert.match(text, /Total +5,857\s*$/);
-    assert.match(text, /Open VSX +lpdfio\.lpdf +944/);
-    assert.match(text, /NuGet +Lpdf +4,200 +Lpdf 23, Lpdfio\.Lpdf 4,177/);
+    assert.match(text, /Maven Central +dev\.lpdf:lpdf +- +no public stats API/);
+    assert.match(text, /Total +1,680\s*$/);
+    assert.match(text, /Open VSX +lpdfdev\.lpdf-vscode +944/);
+    assert.match(text, /NuGet +Lpdf +23 *$/m);
 });
 
-test('the NuGet row reads each id\'s total from the V2 feed, which keeps unlisted packages', async () => {
+test('the NuGet row reads the id\'s total from the V2 feed, which keeps unlisted packages', async () => {
     const urls = [];
     const feed = fakeFeed();
     const rows = await collect(async url => fakeApi(url), NOW, async url => { urls.push(url); return feed(url); });
-    assert.deepEqual(urls.sort(), [
-        "https://www.nuget.org/api/v2/FindPackagesById()?id='Lpdf'",
-        "https://www.nuget.org/api/v2/FindPackagesById()?id='Lpdfio.Lpdf'",
-    ]);
-    assert.equal(rows[3].downloads, 4200, 'the package totals, not a version\'s count, and each once');
+    assert.deepEqual(urls, ["https://www.nuget.org/api/v2/FindPackagesById()?id='Lpdf'"]);
+    assert.equal(rows[3].downloads, 23, 'the package total, not a version\'s count, and once');
 });
 
-test('the NuGet row counts the earlier id alone while NuGet has no package by the new one', async () => {
-    const rows = await collect(async url => fakeApi(url), NOW, fakeFeed({ 'Lpdfio.Lpdf': 4177 }));
-    assert.equal(rows[3].downloads, 4177);
-    assert.equal(rows[3].note, 'Lpdf 0, Lpdfio.Lpdf 4,177');
+test('the NuGet row ignores the former id Lpdfio.Lpdf', async () => {
+    const rows = await collect(async url => fakeApi(url), NOW, fakeFeed({ Lpdf: 23, 'Lpdfio.Lpdf': 4177 }));
+    assert.equal(rows[3].downloads, 23);
 });
 
-test('the NuGet row is an error when NuGet has neither id', async () => {
+test('the NuGet row is an error when NuGet has no package by the id', async () => {
     const rows = await collect(async url => fakeApi(url), NOW, fakeFeed({}));
-    assert.equal(rows[3].error, 'Lpdf and Lpdfio.Lpdf not found on NuGet');
+    assert.equal(rows[3].error, 'Lpdf not found on NuGet');
+});
+
+const notFound = () => Object.assign(new Error('answered 404'), { status: 404 });
+
+test('a new project that pypistats has no counts for yet is zero, and an extension not on Open VSX yet has no number', async () => {
+    const rows = await collect(async url => {
+        if (url.startsWith('https://pypistats.org/') || url.startsWith('https://open-vsx.org/')) throw notFound();
+        return fakeApi(url);
+    }, NOW, fakeFeed());
+    assert.equal(rows[1].error, undefined);
+    assert.equal(rows[1].downloads, 0);
+    assert.deepEqual(rows[1].daily, {});
+    assert.equal(rows[6].error, undefined);
+    assert.equal(rows[6].downloads, undefined);
+    assert.equal(rows[6].note, 'not on Open VSX yet');
+});
+
+test('any other failure of pypistats or Open VSX is still an error', async () => {
+    const rows = await collect(async url => {
+        if (url.startsWith('https://pypistats.org/') || url.startsWith('https://open-vsx.org/')) throw Object.assign(new Error('answered 500'), { status: 500 });
+        return fakeApi(url);
+    }, NOW, fakeFeed());
+    assert.equal(rows[1].error, 'answered 500');
+    assert.equal(rows[6].error, 'answered 500');
 });
 
 test('an old npm package counts from the oldest day npm answers for', async () => {
