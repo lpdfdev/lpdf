@@ -8,7 +8,7 @@
 // (`downloadCount`), so a caller can keep its own history and show both.
 // What each registry can tell:
 //   npm, Packagist, Open VSX   the all-time total
-//   NuGet           the all-time total of the package's id and its earlier one; each id's count is in the note
+//   NuGet           the all-time total of the package's id
 //   VS Marketplace  the all-time installs; its downloads and updates are in the note
 //   PyPI            the sum of the data pypistats still has, about the last 180 days, counted
 //                   without mirrors; the count with mirrors is in the note
@@ -21,18 +21,18 @@ import { pathToFileURL } from 'node:url';
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const PACKAGES = {
-    npm: '@lpdfio/lpdf',
-    pypi: 'lpdfio-lpdf',
-    packagist: 'lpdfio/lpdf',
+    npm: '@lpdfdev/lpdf',
+    pypi: 'lpdfdev-lpdf',
+    packagist: 'lpdfdev/lpdf',
     nuget: 'Lpdf',
-    maven: 'io.lpdf:lpdf',
-    marketplace: 'lpdfio.lpdf',
-    openvsx: 'lpdfio.lpdf',
+    maven: 'dev.lpdf:lpdf',
+    marketplace: 'lpdfdev.lpdf-vscode',
+    openvsx: 'lpdfdev.lpdf-vscode',
 };
 
-// NuGet can't rename a package: the .NET SDK was published as Lpdfio.Lpdf until 0.40, and the downloads of those
-// versions stay with that id. The NuGet row counts both.
-const NUGET_FORMER_IDS = ['Lpdfio.Lpdf'];
+// Only the current names count. The packages of 0.41 and before, under the names of the lpdfio days, stay
+// where they are, and their totals up to the end of 2026 are on the stats repo's `stats-2026` branch. NuGet's
+// package kept its id, so its total is the id's own, 0.41.0 included.
 
 const grouped = count => count.toLocaleString('en-US');
 const dayOf = ms => new Date(ms).toISOString().slice(0, 10);
@@ -43,7 +43,7 @@ async function fetchJson(url, init = {}) {
         headers: { Accept: 'application/json', 'User-Agent': 'lpdf-package-stats', ...init.headers },
         signal: AbortSignal.timeout(20_000),
     });
-    if (!res.ok) throw new Error(`${url} answered ${res.status}`);
+    if (!res.ok) throw Object.assign(new Error(`${url} answered ${res.status}`), { status: res.status });
     return res.json();
 }
 
@@ -67,7 +67,13 @@ async function npmStats(getJson, now) {
 }
 
 async function pypiStats(getJson) {
-    const data = (await getJson(`https://pypistats.org/api/packages/${PACKAGES.pypi}/overall`)).data;
+    // pypistats answers 404 for a project it has no counts for yet, which is a new one's first day or two.
+    const answer = await getJson(`https://pypistats.org/api/packages/${PACKAGES.pypi}/overall`).catch(error => {
+        if (error.status === 404) return undefined;
+        throw error;
+    });
+    if (!answer) return { downloads: 0, daily: {}, note: 'pypistats has no counts yet' };
+    const data = answer.data;
     const total = category => data.filter(d => d.category === category).reduce((sum, d) => sum + d.downloads, 0);
     const first = data.map(d => d.date).sort()[0];
     const daily = Object.fromEntries(data.filter(d => d.category === 'without_mirrors').map(d => [d.date, d.downloads]));
@@ -89,11 +95,9 @@ async function nugetDownloads(getText, id) {
 }
 
 async function nugetStats(getJson, now, getText) {
-    const ids = [PACKAGES.nuget, ...NUGET_FORMER_IDS];
-    const counts = await Promise.all(ids.map(id => nugetDownloads(getText, id)));
-    if (counts.every(count => count === undefined)) throw new Error(`${ids.join(' and ')} not found on NuGet`);
-    const downloads = counts.reduce((sum, count) => sum + (count ?? 0), 0);
-    return { downloads, note: ids.map((id, i) => `${id} ${grouped(counts[i] ?? 0)}`).join(', ') };
+    const downloads = await nugetDownloads(getText, PACKAGES.nuget);
+    if (downloads === undefined) throw new Error(`${PACKAGES.nuget} not found on NuGet`);
+    return { downloads, note: '' };
 }
 
 async function mavenStats() {
@@ -115,7 +119,12 @@ async function marketplaceStats(getJson) {
 }
 
 async function openVsxStats(getJson) {
-    const data = await getJson(`https://open-vsx.org/api/${PACKAGES.openvsx.replace('.', '/')}`);
+    // Open VSX answers 404 until the extension's first version is there: no number yet, not a failure.
+    const data = await getJson(`https://open-vsx.org/api/${PACKAGES.openvsx.replace('.', '/')}`).catch(error => {
+        if (error.status === 404) return undefined;
+        throw error;
+    });
+    if (!data) return { downloads: undefined, note: 'not on Open VSX yet' };
     if (typeof data.downloadCount !== 'number') throw new Error(`${PACKAGES.openvsx} not found on Open VSX`);
     return { downloads: data.downloadCount, note: '' };
 }
